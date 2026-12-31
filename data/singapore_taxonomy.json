@@ -1,0 +1,1106 @@
+{
+  "generatedAt": "2026-11-28",
+  "source": "curated Singapore business + general categories with Singlish aliases",
+  "categories": [
+    {
+      "id": "laksa-stall",
+      "label": "Laksa Stall",
+      "kind": "business",
+      "template": "food",
+      "slang": [
+        "laksa",
+        "makan",
+        "hawker"
+      ]
+    },
+    {
+      "id": "nasi-lemak-stall",
+      "label": "Nasi Lemak Stall",
+      "kind": "business",
+      "template": "food",
+      "slang": [
+        "nasi lemak",
+        "makan",
+        "lepak"
+      ]
+    },
+    {
+      "id": "kopitiam",
+      "label": "Kopitiam",
+      "kind": "business",
+      "template": "food",
+      "slang": [
+        "kopi",
+        "kopitiam",
+        "makan"
+      ]
+    },
+    {
+      "id": "prata-shop",
+      "label": "Prata Shop",
+      "kind": "business",
+      "template": "food",
+      "slang": [
+        "prata",
+        "roti",
+        "makan"
+      ]
+    },
+    {
+      "id": "bakery",
+      "label": "Bakery",
+      "kind": "business",
+      "template": "food",
+      "slang": [
+        "bake",
+        "roti",
+        "cake"
+      ]
+    },
+    {
+      "id": "cake-shop",
+      "label": "Cake Shop",
+      "kind": "business",
+      "template": "food",
+      "slang": [
+        "cake",
+        "kueh",
+        "sweet"
+      ]
+    },
+    {
+      "id": "hawker-stall",
+      "label": "Hawker Stall",
+      "kind": "business",
+      "template": "food",
+      "slang": [
+        "hawker",
+        "makan",
+        "cheap"
+      ]
+    },
+    {
+      "id": "food-court-stall",
+      "label": "Food Court Stall",
+      "kind": "business",
+      "template": "food",
+      "slang": [
+        "food court",
+        "makan",
+        "stall"
+      ]
+    },
+    {
+      "id": "bubble-tea-shop",
+      "label": "Bubble Tea Shop",
+      "kind": "business",
+      "template": "food",
+      "slang": [
+        "bubble tea",
+        "milo",
+        "drink"
+      ]
+    },
+    {
+      "id": "catering",
+      "label": "Catering Service",
+      "kind": "business",
+      "template": "food",
+      "slang": [
+        "catering",
+        "makan",
+        "party"
+      ]
+    },
+    {
+      "id": "roast-meat-stall",
+      "label": "Roast Meat Stall",
+      "kind": "business",
+      "template": "food",
+      "slang": [
+        "char siew",
+        "roast",
+        "makan"
+      ]
+    },
+    {
+      "id": "durian-stall",
+      "label": "Durian Stall",
+      "kind": "business",
+      "template": "food",
+      "slang": [
+        "durian",
+        "makan",
+        "smell"
+      ]
+    },
+    {
+      "id": "noodle-shop",
+      "label": "Noodle Shop",
+      "kind": "business",
+      "template": "food",
+      "slang": [
+        "noodle",
+        "mee",
+        "makan"
+      ]
+    },
+    {
+      "id": "hawker-delivery",
+      "label": "Hawker Delivery",
+      "kind": "business",
+      "template": "food",
+      "slang": [
+        "delivery",
+        "makan",
+        "send"
+      ]
+    },
+    {
+      "id": "thrift-store",
+      "label": "Thrift Store",
+      "kind": "business",
+      "template": "fashion",
+      "slang": [
+        "thrift",
+        "preloved",
+        "shirt"
+      ]
+    },
+    {
+      "id": "boutique",
+      "label": "Boutique",
+      "kind": "business",
+      "template": "fashion",
+      "slang": [
+        "boutique",
+        "dress",
+        "fashion"
+      ]
+    },
+    {
+      "id": "tailor",
+      "label": "Tailor Shop",
+      "kind": "business",
+      "template": "fashion",
+      "slang": [
+        "tailor",
+        "jahit",
+        "fit"
+      ]
+    },
+    {
+      "id": "shoe-shop",
+      "label": "Shoe Shop",
+      "kind": "business",
+      "template": "fashion",
+      "slang": [
+        "shoe",
+        "kasut",
+        "walk"
+      ]
+    },
+    {
+      "id": "accessory-shop",
+      "label": "Accessory Shop",
+      "kind": "business",
+      "template": "fashion",
+      "slang": [
+        "accessories",
+        "bling",
+        "bag"
+      ]
+    },
+    {
+      "id": "vintage-clothing",
+      "label": "Vintage Clothing",
+      "kind": "business",
+      "template": "fashion",
+      "slang": [
+        "vintage",
+        "retro",
+        "thrift"
+      ]
+    },
+    {
+      "id": "kids-clothing",
+      "label": "Kids Clothing",
+      "kind": "business",
+      "template": "fashion",
+      "slang": [
+        "kids clothing",
+        "baby",
+        "dress"
+      ]
+    },
+    {
+      "id": "textile-shop",
+      "label": "Textile Shop",
+      "kind": "business",
+      "template": "fashion",
+      "slang": [
+        "textile",
+        "kain",
+        "cloth"
+      ]
+    },
+    {
+      "id": "bag-shop",
+      "label": "Bag Shop",
+      "kind": "business",
+      "template": "fashion",
+      "slang": [
+        "bag",
+        "tote",
+        "carry"
+      ]
+    },
+    {
+      "id": "nail-salon",
+      "label": "Nail Salon",
+      "kind": "business",
+      "template": "beauty",
+      "slang": [
+        "nail",
+        "manicure",
+        "grooming"
+      ]
+    },
+    {
+      "id": "hair-salon",
+      "label": "Hair Salon",
+      "kind": "business",
+      "template": "beauty",
+      "slang": [
+        "hair",
+        "potong",
+        "salon"
+      ]
+    },
+    {
+      "id": "spa",
+      "label": "Spa",
+      "kind": "business",
+      "template": "beauty",
+      "slang": [
+        "spa",
+        "massage",
+        "relax"
+      ]
+    },
+    {
+      "id": "massage",
+      "label": "Massage Service",
+      "kind": "business",
+      "template": "beauty",
+      "slang": [
+        "massage",
+        "urut",
+        "relax"
+      ]
+    },
+    {
+      "id": "barber",
+      "label": "Barber Shop",
+      "kind": "business",
+      "template": "beauty",
+      "slang": [
+        "barber",
+        "potong",
+        "haircut"
+      ]
+    },
+    {
+      "id": "makeup-studio",
+      "label": "Makeup Studio",
+      "kind": "business",
+      "template": "beauty",
+      "slang": [
+        "makeup",
+        "face",
+        "soleh"
+      ]
+    },
+    {
+      "id": "lash-studio",
+      "label": "Eyelash Studio",
+      "kind": "business",
+      "template": "beauty",
+      "slang": [
+        "eyelash",
+        "lash",
+        "cantik"
+      ]
+    },
+    {
+      "id": "skin-clinic",
+      "label": "Skin Clinic",
+      "kind": "business",
+      "template": "beauty",
+      "slang": [
+        "skin",
+        "facial",
+        "cantik"
+      ]
+    },
+    {
+      "id": "grooming",
+      "label": "Grooming Service",
+      "kind": "business",
+      "template": "beauty",
+      "slang": [
+        "grooming",
+        "nails",
+        "hair"
+      ]
+    },
+    {
+      "id": "game-zone",
+      "label": "Game Zone",
+      "kind": "business",
+      "template": "gaming",
+      "slang": [
+        "game zone",
+        "gaming",
+        "lepak"
+      ]
+    },
+    {
+      "id": "gaming-cafe",
+      "label": "Gaming Cafe",
+      "kind": "business",
+      "template": "gaming",
+      "slang": [
+        "gaming cafe",
+        "lan shop",
+        "game"
+      ]
+    },
+    {
+      "id": "esports-cafe",
+      "label": "Esports Cafe",
+      "kind": "business",
+      "template": "gaming",
+      "slang": [
+        "esports",
+        "tournament",
+        "game"
+      ]
+    },
+    {
+      "id": "arcade",
+      "label": "Arcade",
+      "kind": "business",
+      "template": "gaming",
+      "slang": [
+        "arcade",
+        "retro",
+        "game"
+      ]
+    },
+    {
+      "id": "console-shop",
+      "label": "Console Shop",
+      "kind": "business",
+      "template": "gaming",
+      "slang": [
+        "console",
+        "playstation",
+        "game"
+      ]
+    },
+    {
+      "id": "pc-build",
+      "label": "PC Build Shop",
+      "kind": "business",
+      "template": "gaming",
+      "slang": [
+        "pc build",
+        "rig",
+        "game"
+      ]
+    },
+    {
+      "id": "plumber",
+      "label": "Plumbing Service",
+      "kind": "business",
+      "template": "service",
+      "slang": [
+        "plumber",
+        "paip",
+        "repair"
+      ]
+    },
+    {
+      "id": "aircon-repair",
+      "label": "Aircon Repair",
+      "kind": "business",
+      "template": "service",
+      "slang": [
+        "aircon",
+        "cool",
+        "repair"
+      ]
+    },
+    {
+      "id": "tutor",
+      "label": "Tutor",
+      "kind": "business",
+      "template": "service",
+      "slang": [
+        "tutor",
+        "tuition",
+        "study"
+      ]
+    },
+    {
+      "id": "tuition-centre",
+      "label": "Tuition Centre",
+      "kind": "business",
+      "template": "service",
+      "slang": [
+        "tuition",
+        "class",
+        "study"
+      ]
+    },
+    {
+      "id": "cleaning",
+      "label": "Cleaning Service",
+      "kind": "business",
+      "template": "service",
+      "slang": [
+        "cleaning",
+        "cuci",
+        "home"
+      ]
+    },
+    {
+      "id": "moving",
+      "label": "Moving Service",
+      "kind": "business",
+      "template": "service",
+      "slang": [
+        "moving",
+        "pindah",
+        "lorry"
+      ]
+    },
+    {
+      "id": "locksmith",
+      "label": "Locksmith",
+      "kind": "business",
+      "template": "service",
+      "slang": [
+        "locksmith",
+        "key",
+        "kunci"
+      ]
+    },
+    {
+      "id": "photocopy",
+      "label": "Photocopy Shop",
+      "kind": "business",
+      "template": "service",
+      "slang": [
+        "photocopy",
+        "print",
+        "scan"
+      ]
+    },
+    {
+      "id": "watch-repair",
+      "label": "Watch Repair",
+      "kind": "business",
+      "template": "service",
+      "slang": [
+        "watch",
+        "jam",
+        "repair"
+      ]
+    },
+    {
+      "id": "phone-repair",
+      "label": "Phone Repair",
+      "kind": "business",
+      "template": "service",
+      "slang": [
+        "phone",
+        "handphone",
+        "repair"
+      ]
+    },
+    {
+      "id": "photography",
+      "label": "Photography",
+      "kind": "business",
+      "template": "service",
+      "slang": [
+        "photography",
+        "shoot",
+        "pic"
+      ]
+    },
+    {
+      "id": "florist",
+      "label": "Florist",
+      "kind": "business",
+      "template": "service",
+      "slang": [
+        "florist",
+        "flower",
+        "bunga"
+      ]
+    },
+    {
+      "id": "pet-grooming",
+      "label": "Pet Grooming",
+      "kind": "business",
+      "template": "service",
+      "slang": [
+        "pet grooming",
+        "dog",
+        "cat"
+      ]
+    },
+    {
+      "id": "car-wash",
+      "label": "Car Wash",
+      "kind": "business",
+      "template": "service",
+      "slang": [
+        "car wash",
+        "cuci kereta",
+        "clean"
+      ]
+    },
+    {
+      "id": "accounting",
+      "label": "Accounting Service",
+      "kind": "business",
+      "template": "service",
+      "slang": [
+        "accounting",
+        "gst",
+        "bookkeeping"
+      ]
+    },
+    {
+      "id": "laundry",
+      "label": "Laundry Service",
+      "kind": "business",
+      "template": "service",
+      "slang": [
+        "laundry",
+        "cuci baju",
+        "wash"
+      ]
+    },
+    {
+      "id": "web-design",
+      "label": "Web Designer",
+      "kind": "business",
+      "template": "portfolio",
+      "slang": [
+        "web design",
+        "portfolio",
+        "site"
+      ]
+    },
+    {
+      "id": "graphic-design",
+      "label": "Graphic Designer",
+      "kind": "business",
+      "template": "portfolio",
+      "slang": [
+        "graphic design",
+        "logo",
+        "design"
+      ]
+    },
+    {
+      "id": "artist",
+      "label": "Artist Portfolio",
+      "kind": "business",
+      "template": "portfolio",
+      "slang": [
+        "artist",
+        "art",
+        "portfolio"
+      ]
+    },
+    {
+      "id": "festival",
+      "label": "Festival",
+      "kind": "general",
+      "template": "event",
+      "slang": [
+        "festival",
+        "celebrate",
+        "event"
+      ]
+    },
+    {
+      "id": "charity-run",
+      "label": "Charity Run",
+      "kind": "general",
+      "template": "event",
+      "slang": [
+        "charity run",
+        "run",
+        "donate"
+      ]
+    },
+    {
+      "id": "community-event",
+      "label": "Community Event",
+      "kind": "general",
+      "template": "event",
+      "slang": [
+        "community",
+        "neighbour",
+        "event"
+      ]
+    },
+    {
+      "id": "school-fundraiser",
+      "label": "School Fundraiser",
+      "kind": "general",
+      "template": "event",
+      "slang": [
+        "fundraiser",
+        "school",
+        "donate"
+      ]
+    },
+    {
+      "id": "bazaar",
+      "label": "Neighbourhood Bazaar",
+      "kind": "general",
+      "template": "event",
+      "slang": [
+        "bazaar",
+        "pasar",
+        "makan"
+      ]
+    },
+    {
+      "id": "holiday-party",
+      "label": "Holiday Party",
+      "kind": "general",
+      "template": "event",
+      "slang": [
+        "party",
+        "celebrate",
+        "lepak"
+      ]
+    },
+    {
+      "id": "wedding",
+      "label": "Wedding",
+      "kind": "general",
+      "template": "event",
+      "slang": [
+        "wedding",
+        "kahwin",
+        "party"
+      ]
+    },
+    {
+      "id": "birthday",
+      "label": "Birthday Party",
+      "kind": "general",
+      "template": "event",
+      "slang": [
+        "birthday",
+        "cake",
+        "party"
+      ]
+    },
+    {
+      "id": "reunion-dinner",
+      "label": "Reunion Dinner",
+      "kind": "general",
+      "template": "event",
+      "slang": [
+        "reunion",
+        "makan",
+        "family"
+      ]
+    },
+    {
+      "id": "office-party",
+      "label": "Office Party",
+      "kind": "general",
+      "template": "event",
+      "slang": [
+        "office party",
+        "company",
+        "lepak"
+      ]
+    },
+    {
+      "id": "product-launch",
+      "label": "Product Launch",
+      "kind": "general",
+      "template": "event",
+      "slang": [
+        "launch",
+        "product",
+        "event"
+      ]
+    },
+    {
+      "id": "workshop",
+      "label": "Workshop",
+      "kind": "general",
+      "template": "event",
+      "slang": [
+        "workshop",
+        "class",
+        "learn"
+      ]
+    },
+    {
+      "id": "seminar",
+      "label": "Seminar",
+      "kind": "general",
+      "template": "event",
+      "slang": [
+        "seminar",
+        "talk",
+        "learn"
+      ]
+    },
+    {
+      "id": "concert",
+      "label": "Concert",
+      "kind": "general",
+      "template": "event",
+      "slang": [
+        "concert",
+        "music",
+        "show"
+      ]
+    },
+    {
+      "id": "art-exhibition",
+      "label": "Art Exhibition",
+      "kind": "general",
+      "template": "event",
+      "slang": [
+        "exhibition",
+        "art",
+        "show"
+      ]
+    },
+    {
+      "id": "sports-tournament",
+      "label": "Sports Tournament",
+      "kind": "general",
+      "template": "event",
+      "slang": [
+        "tournament",
+        "sport",
+        "game"
+      ]
+    },
+    {
+      "id": "cooking-class",
+      "label": "Cooking Class",
+      "kind": "general",
+      "template": "event",
+      "slang": [
+        "cooking",
+        "makan",
+        "class"
+      ]
+    },
+    {
+      "id": "tuition-class",
+      "label": "Tuition Class",
+      "kind": "general",
+      "template": "event",
+      "slang": [
+        "tuition",
+        "study",
+        "class"
+      ]
+    },
+    {
+      "id": "dance-class",
+      "label": "Dance Class",
+      "kind": "general",
+      "template": "event",
+      "slang": [
+        "dance",
+        "class",
+        "move"
+      ]
+    },
+    {
+      "id": "music-class",
+      "label": "Music Class",
+      "kind": "general",
+      "template": "event",
+      "slang": [
+        "music",
+        "class",
+        "learn"
+      ]
+    },
+    {
+      "id": "yoga-class",
+      "label": "Yoga Class",
+      "kind": "general",
+      "template": "event",
+      "slang": [
+        "yoga",
+        "class",
+        "relax"
+      ]
+    },
+    {
+      "id": "book-club",
+      "label": "Book Club",
+      "kind": "general",
+      "template": "event",
+      "slang": [
+        "book club",
+        "read",
+        "lepak"
+      ]
+    },
+    {
+      "id": "hiking-group",
+      "label": "Hiking Group",
+      "kind": "general",
+      "template": "event",
+      "slang": [
+        "hiking",
+        "trek",
+        "outdoor"
+      ]
+    },
+    {
+      "id": "cycling-group",
+      "label": "Cycling Group",
+      "kind": "general",
+      "template": "event",
+      "slang": [
+        "cycling",
+        "bike",
+        "outdoor"
+      ]
+    },
+    {
+      "id": "food-tour",
+      "label": "Food Tour",
+      "kind": "general",
+      "template": "event",
+      "slang": [
+        "food tour",
+        "makan",
+        "walk"
+      ]
+    },
+    {
+      "id": "heritage-walk",
+      "label": "Heritage Walk",
+      "kind": "general",
+      "template": "event",
+      "slang": [
+        "heritage",
+        "walk",
+        "culture"
+      ]
+    },
+    {
+      "id": "family-day",
+      "label": "Family Day",
+      "kind": "general",
+      "template": "event",
+      "slang": [
+        "family day",
+        "family",
+        "event"
+      ]
+    },
+    {
+      "id": "company-outing",
+      "label": "Company Outing",
+      "kind": "general",
+      "template": "event",
+      "slang": [
+        "outing",
+        "company",
+        "lepak"
+      ]
+    },
+    {
+      "id": "baby-shower",
+      "label": "Baby Shower",
+      "kind": "general",
+      "template": "event",
+      "slang": [
+        "baby shower",
+        "baby",
+        "party"
+      ]
+    },
+    {
+      "id": "graduation-party",
+      "label": "Graduation Party",
+      "kind": "general",
+      "template": "event",
+      "slang": [
+        "graduation",
+        "party",
+        "celebrate"
+      ]
+    },
+    {
+      "id": "housewarming",
+      "label": "Housewarming",
+      "kind": "general",
+      "template": "event",
+      "slang": [
+        "housewarming",
+        "rumah",
+        "party"
+      ]
+    },
+    {
+      "id": "open-house",
+      "label": "Open House",
+      "kind": "general",
+      "template": "event",
+      "slang": [
+        "open house",
+        "rumah",
+        "makan"
+      ]
+    },
+    {
+      "id": "garage-sale",
+      "label": "Garage Sale",
+      "kind": "general",
+      "template": "event",
+      "slang": [
+        "garage sale",
+        "sale",
+        "thrift"
+      ]
+    },
+    {
+      "id": "flea-market",
+      "label": "Flea Market",
+      "kind": "general",
+      "template": "event",
+      "slang": [
+        "flea market",
+        "pasar",
+        "sale"
+      ]
+    },
+    {
+      "id": "temple-fair",
+      "label": "Temple Fair",
+      "kind": "general",
+      "template": "event",
+      "slang": [
+        "temple fair",
+        "festival",
+        "culture"
+      ]
+    },
+    {
+      "id": "national-day",
+      "label": "National Day Celebration",
+      "kind": "general",
+      "template": "event",
+      "slang": [
+        "National Day",
+        "celebrate",
+        "event"
+      ]
+    },
+    {
+      "id": "deepavali",
+      "label": "Deepavali Celebration",
+      "kind": "general",
+      "template": "event",
+      "slang": [
+        "Deepavali",
+        "celebrate",
+        "festival"
+      ]
+    },
+    {
+      "id": "hari-raya",
+      "label": "Hari Raya Celebration",
+      "kind": "general",
+      "template": "event",
+      "slang": [
+        "Hari Raya",
+        "celebrate",
+        "festival"
+      ]
+    },
+    {
+      "id": "cny",
+      "label": "Chinese New Year",
+      "kind": "general",
+      "template": "event",
+      "slang": [
+        "CNY",
+        "Chinese New Year",
+        "celebrate"
+      ]
+    },
+    {
+      "id": "food-blog",
+      "label": "Food Blog",
+      "kind": "general",
+      "template": "blog",
+      "slang": [
+        "food blog",
+        "makan",
+        "review"
+      ]
+    },
+    {
+      "id": "lifestyle-blog",
+      "label": "Lifestyle Blog",
+      "kind": "general",
+      "template": "blog",
+      "slang": [
+        "lifestyle blog",
+        "lepak",
+        "story"
+      ]
+    },
+    {
+      "id": "personal-brand",
+      "label": "Personal Brand",
+      "kind": "general",
+      "template": "personal",
+      "slang": [
+        "personal brand",
+        "about",
+        "profile"
+      ]
+    },
+    {
+      "id": "influencer",
+      "label": "Influencer Page",
+      "kind": "general",
+      "template": "personal",
+      "slang": [
+        "influencer",
+        "follow",
+        "content"
+      ]
+    }
+  ]
+}

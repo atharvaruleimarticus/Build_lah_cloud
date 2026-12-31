@@ -1,0 +1,17 @@
+# Keep secrets, submission artifacts, historical material, docs and dev/test tooling off the public site.
+# Vercel still deploys the frontend files at the root, voice/, api/ and vercel.json.
+.env*
+Final Submission/
+Extra/
+.vscode/
+Bells_Branding/
+docs/
+tests/
+tools/
+supabase/
+_test_harness.html
+CLOUD_README.md
+bells-logo-animation.html
+bells-qr.png
+*.code-workspace
+character-head.png

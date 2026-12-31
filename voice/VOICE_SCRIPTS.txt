@@ -1,0 +1,29 @@
+BUILD LAH! — Belle voice scripts (English only)
+===============================================
+
+Paste each line into a Singapore English TTS site (e.g. ttsMP3 / TTSConverter),
+download MP3, and save with the file name shown below inside this `voice` folder.
+
+The kiosk tries voice/wav/<id>.wav first, then voice/mp3/<id>.mp3, then browser TTS.
+
+Current pack source: SpeechGen en-SG, voice **Luna** (female neural), regenerated 28 Nov 2026. Use the same site + voice for every line so pitch stays identical. See `ExtraStuff/TTS_WEBSITES.md`.
+
+welcome.mp3
+Welcome to Build lah! Tap the catalogue and pick an idea.
+
+pick_idea.mp3
+Pick any idea. I will show you what goes inside.
+
+pick_sections.mp3
+Good choice. Tap what you want inside. Every tap adds build power.
+
+page_ready.mp3
+Your page is ready. Scan the code on your phone. Nothing is stored.
+
+badge.mp3
+You built a page. Here is your BELLS badge. Keep it.
+
+how_it_works.mp3
+Your idea, plus my AI, makes your page. Simple.
+
+Retired with voice-input removal: voice_on and mic_tell are no longer used.

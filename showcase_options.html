@@ -1,0 +1,1221 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>BUILD LAH! - Showcase options (LOCAL PREVIEW)</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    font-family: "Segoe UI", Calibri, Arial, sans-serif;
+    background: radial-gradient(circle at 20% 10%, #16294a 0%, #0a1628 55%, #060d18 100%);
+    color: #eaf6ff;
+    min-height: 100vh;
+    padding: 20px;
+  }
+
+  header {
+    text-align: center;
+    margin-bottom: 20px;
+  }
+
+  h1 {
+    color: #7fe9ff;
+    font-size: 24px;
+    margin-bottom: 6px;
+  }
+
+  .warn {
+    display: inline-block;
+    background: rgba(255, 210, 94, 0.12);
+    border: 1px solid rgba(255, 210, 94, 0.45);
+    color: #ffd27a;
+    border-radius: 999px;
+    padding: 5px 14px;
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: 0.5px;
+  }
+
+  .backbtn {
+    display: inline-block;
+    margin-left: 14px;
+    background: #116b96;
+    color: #fff;
+    border-radius: 999px;
+    padding: 5px 14px;
+    font-size: 11px;
+    font-weight: 800;
+    text-decoration: none;
+    letter-spacing: 0.5px;
+    border: 1px solid rgba(255, 255, 255, 0.3);
+  }
+  .backbtn:hover {
+    background: #1d7fae;
+  }
+
+  .tabs {
+    display: flex;
+    gap: 8px;
+    justify-content: center;
+    flex-wrap: wrap;
+    margin-bottom: 18px;
+  }
+
+  .tab {
+    border: 1px solid rgba(127, 233, 255, 0.3);
+    background: rgba(127, 233, 255, 0.07);
+    color: #d8f6ff;
+    border-radius: 999px;
+    padding: 8px 16px;
+    font: 800 12px inherit;
+    cursor: pointer;
+    transition: background 0.2s, transform 0.2s;
+  }
+
+  .tab:hover {
+    background: rgba(127, 233, 255, 0.18);
+    transform: translateY(-1px);
+  }
+
+  .tab.on {
+    background: linear-gradient(90deg, #9ff0ff, #5fd8f5);
+    color: #04121f;
+    border-color: transparent;
+  }
+
+  .panel {
+    display: none;
+    max-width: 960px;
+    margin: 0 auto;
+  }
+
+  .panel.on {
+    display: block;
+  }
+
+  .bar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 10px;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+
+  .bar h2 {
+    font-size: 14px;
+    color: #bff8ff;
+    letter-spacing: 0.5px;
+  }
+
+  .bar p {
+    font-size: 11px;
+    color: #9db8d6;
+  }
+
+  .play {
+    border: none;
+    border-radius: 8px;
+    padding: 8px 16px;
+    background: #116b96;
+    color: #fff;
+    font: 800 12px inherit;
+    cursor: pointer;
+  }
+
+  .play:hover {
+    background: #1d7fae;
+  }
+
+  .stage {
+    position: relative;
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    border-radius: 16px;
+    background: rgba(3, 9, 18, 0.78);
+    min-height: 420px;
+    padding: 20px;
+    overflow: hidden;
+  }
+
+  .fade-up {
+    animation: fadeUp 0.45s ease both;
+  }
+
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(16px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  .pop {
+    animation: pop 0.4s cubic-bezier(0.2, 1.4, 0.4, 1) both;
+  }
+
+  @keyframes pop {
+    from { opacity: 0; transform: scale(0.6); }
+    to { opacity: 1; transform: scale(1); }
+  }
+
+  /* ---------- code typing (used in journey build phase) ---------- */
+  .prompt {
+    display: inline-block;
+    background: rgba(127, 233, 255, 0.12);
+    border: 1px solid rgba(127, 233, 255, 0.4);
+    border-radius: 14px 14px 14px 4px;
+    padding: 10px 16px;
+    font-size: 14px;
+    color: #eafcff;
+    margin-bottom: 14px;
+  }
+
+  .label {
+    font-size: 10px;
+    font-weight: 900;
+    letter-spacing: 1.5px;
+    color: #7fe9ff;
+    margin: 10px 0 6px;
+  }
+
+  .term {
+    background: #050c16;
+    border: 1px solid #1c2b44;
+    border-radius: 10px;
+    padding: 12px 14px;
+    font-family: Consolas, "Courier New", monospace;
+    font-size: 12.5px;
+    line-height: 1.7;
+    min-height: 200px;
+  }
+
+  .cline {
+    white-space: pre-wrap;
+    word-break: break-word;
+  }
+
+  .k { color: #c792ea; }
+  .s { color: #c3e88d; }
+  .f { color: #82aaff; }
+  .n { color: #f78c6c; }
+  .c { color: #546e7a; font-style: italic; }
+  .p { color: #eaf6ff; }
+
+  .cursor {
+    display: inline-block;
+    width: 7px;
+    height: 14px;
+    background: #7fe9ff;
+    vertical-align: -2px;
+    animation: blink 0.7s steps(1) infinite;
+  }
+
+  @keyframes blink {
+    50% { opacity: 0; }
+  }
+
+  .dots i {
+    display: inline-block;
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: #7fe9ff;
+    margin-right: 4px;
+    animation: pulse 1s ease-in-out infinite;
+  }
+
+  .dots i:nth-child(2) { animation-delay: 0.2s; }
+  .dots i:nth-child(3) { animation-delay: 0.4s; }
+
+  @keyframes pulse {
+    0%, 100% { opacity: 0.3; transform: scale(0.8); }
+    50% { opacity: 1; transform: scale(1.2); }
+  }
+
+  .done {
+    display: inline-block;
+    margin-top: 12px;
+    background: rgba(37, 211, 102, 0.14);
+    border: 1px solid rgba(37, 211, 102, 0.5);
+    color: #7ff0a8;
+    border-radius: 999px;
+    padding: 6px 14px;
+    font-size: 11px;
+    font-weight: 900;
+  }
+
+  .side {
+    background: rgba(255, 255, 255, 0.04);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: 12px;
+    padding: 14px;
+    min-height: 300px;
+  }
+
+  .side h3 {
+    font-size: 10px;
+    letter-spacing: 1.5px;
+    color: #7fe9ff;
+    margin-bottom: 10px;
+  }
+
+  .chip {
+    display: inline-block;
+    background: rgba(127, 233, 255, 0.12);
+    border: 1px solid rgba(127, 233, 255, 0.35);
+    color: #eafcff;
+    border-radius: 999px;
+    padding: 5px 10px;
+    font-size: 11px;
+    margin: 0 5px 6px 0;
+    opacity: 0;
+  }
+
+  .chip.show {
+    animation: pop 0.35s cubic-bezier(0.2, 1.4, 0.4, 1) both;
+  }
+
+  .buildbar {
+    height: 6px;
+    border-radius: 999px;
+    background: rgba(255, 255, 255, 0.1);
+    overflow: hidden;
+    margin-top: 12px;
+  }
+
+  .buildbar i {
+    display: block;
+    height: 100%;
+    width: 0;
+    background: linear-gradient(90deg, #5fd8d3, #7fe9ff);
+    transition: width 0.4s ease;
+  }
+
+  .note {
+    max-width: 960px;
+    margin: 18px auto 0;
+    color: #9db8d6;
+    font-size: 12px;
+    line-height: 1.6;
+    text-align: center;
+  }
+
+  /* ---------- Option D : full journey ---------- */
+  .jsteps {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    margin-bottom: 16px;
+    flex-wrap: wrap;
+  }
+
+  .jstep {
+    font-size: 9px;
+    font-weight: 900;
+    letter-spacing: 1px;
+    color: #5f7280;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: 999px;
+    padding: 4px 10px;
+    transition: all 0.3s;
+  }
+
+  .jstep.on {
+    color: #04121f;
+    background: #7fe9ff;
+    border-color: #7fe9ff;
+  }
+
+  .jstep.done {
+    color: #7ff0a8;
+    border-color: rgba(37, 211, 102, 0.5);
+    background: rgba(37, 211, 102, 0.1);
+  }
+
+  .jarrow {
+    color: #3d5169;
+    font-size: 10px;
+  }
+
+  .scene {
+    position: absolute;
+    inset: 20px;
+    display: none;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .scene.on {
+    display: flex;
+    animation: fadeUp 0.4s ease both;
+  }
+
+  /* keep the step indicator visible above the final webpage */
+  .scene.reveal.on {
+    justify-content: flex-start;
+    padding-top: 44px;
+  }
+
+  .attract-logo {
+    font-size: 30px;
+    font-weight: 900;
+    letter-spacing: 2px;
+    color: #fff;
+    text-shadow: 0 4px 20px rgba(127, 233, 255, 0.4);
+  }
+
+  .attract-logo em {
+    color: #7fe9ff;
+    font-style: normal;
+  }
+
+  .mascot {
+    font-size: 64px;
+    margin: 10px 0;
+    animation: bob 2s ease-in-out infinite;
+  }
+
+  @keyframes bob {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-8px); }
+  }
+
+  .attract-sub {
+    color: #9db8d6;
+    font-size: 13px;
+    margin-bottom: 20px;
+  }
+
+  .start-btn {
+    border: none;
+    border-radius: 999px;
+    padding: 14px 34px;
+    font: 900 14px inherit;
+    letter-spacing: 1px;
+    color: #04121f;
+    background: linear-gradient(90deg, #9ff0ff, #5fd8f5);
+    box-shadow: 0 8px 28px rgba(95, 216, 245, 0.35);
+    cursor: pointer;
+    animation: glow 1.8s ease-in-out infinite;
+  }
+
+  @keyframes glow {
+    0%, 100% { box-shadow: 0 8px 28px rgba(95, 216, 245, 0.3); }
+    50% { box-shadow: 0 8px 40px rgba(95, 216, 245, 0.6); }
+  }
+
+  .choice {
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+    justify-content: center;
+    margin: 14px 0;
+  }
+
+  .choice-btn {
+    border: 1px solid rgba(127, 233, 255, 0.35);
+    background: rgba(127, 233, 255, 0.08);
+    color: #eafcff;
+    border-radius: 14px;
+    padding: 14px 20px;
+    font: 800 13px inherit;
+    cursor: pointer;
+    min-width: 130px;
+  }
+
+  .choice-btn.picked {
+    background: rgba(127, 233, 255, 0.25);
+    border-color: #7fe9ff;
+    transform: scale(1.05);
+  }
+
+  .cat-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
+    gap: 8px;
+    width: 100%;
+    max-width: 640px;
+    margin: 0 auto;
+  }
+
+  .cat-card {
+    background: rgba(255, 255, 255, 0.05);
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    border-radius: 12px;
+    padding: 10px;
+    text-align: center;
+    cursor: default;
+    opacity: 0;
+    transition: transform 0.2s, border-color 0.2s, background 0.2s;
+  }
+
+  .cat-card.show {
+    animation: pop 0.35s cubic-bezier(0.2, 1.4, 0.4, 1) both;
+  }
+
+  .cat-card:hover {
+    /* static display: visual highlight only, no click action */
+    background: rgba(127, 233, 255, 0.1);
+    border-color: rgba(127, 233, 255, 0.4);
+  }
+
+  .cat-card.picked {
+    background: rgba(127, 233, 255, 0.2);
+    border-color: #7fe9ff;
+    transform: scale(1.05);
+  }
+
+  .cat-icon {
+    font-size: 24px;
+    display: block;
+    margin-bottom: 4px;
+  }
+
+  .cat-label {
+    font-size: 10px;
+    font-weight: 900;
+    color: #eaf6ff;
+    line-height: 1.3;
+  }
+
+  .cat-blurb {
+    font-size: 8px;
+    color: #9db8d6;
+    margin-top: 3px;
+    line-height: 1.3;
+  }
+
+  .typebox {
+    width: min(520px, 100%);
+    background: rgba(255, 255, 255, 0.06);
+    border: 1px solid rgba(127, 233, 255, 0.35);
+    border-radius: 14px;
+    padding: 14px 16px;
+    font-size: 14px;
+    min-height: 52px;
+    margin-top: 8px;
+  }
+
+  /* ---------- section chips + chat (real kiosk flow) ---------- */
+  .sect-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(115px, 1fr));
+    gap: 7px;
+    width: 100%;
+    max-width: 640px;
+    margin: 10px auto;
+  }
+
+  .sect-chip {
+    background: rgba(255, 255, 255, 0.05);
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    color: #9db8d6;
+    border-radius: 999px;
+    padding: 7px 10px;
+    font-size: 9px;
+    font-weight: 800;
+    text-align: center;
+    opacity: 0;
+  }
+
+  .sect-chip.show {
+    animation: pop 0.3s ease both;
+  }
+
+  .sect-chip.on {
+    background: rgba(127, 233, 255, 0.18);
+    border-color: #7fe9ff;
+    color: #eafcff;
+  }
+
+  .build-this {
+    border: none;
+    border-radius: 999px;
+    padding: 10px 22px;
+    font: 900 12px inherit;
+    color: #04121f;
+    background: linear-gradient(90deg, #9ff0ff, #5fd8f5);
+    cursor: pointer;
+    margin-top: 6px;
+  }
+
+  .meter {
+    font-size: 9px;
+    color: #7fe9ff;
+    font-weight: 800;
+    letter-spacing: 1px;
+    margin-top: 6px;
+  }
+
+  .chatlog {
+    width: 100%;
+    max-width: 640px;
+    height: 240px;
+    overflow: hidden;
+    background: rgba(255, 255, 255, 0.04);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: 12px;
+    padding: 12px;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+
+  .bub {
+    max-width: 78%;
+    padding: 8px 11px;
+    border-radius: 12px;
+    font-size: 11px;
+    line-height: 1.45;
+    opacity: 0;
+  }
+
+  .bub.show {
+    animation: fadeUp 0.35s ease both;
+  }
+
+  .bub.you {
+    align-self: flex-end;
+    background: #116b96;
+    color: #fff;
+    border-radius: 12px 12px 4px 12px;
+  }
+
+  .bub.ai {
+    align-self: flex-start;
+    background: #f2fbff;
+    color: #1c2f4a;
+    border-radius: 12px 12px 12px 4px;
+  }
+
+  .bub small {
+    display: block;
+    font-size: 8px;
+    opacity: 0.7;
+    margin-top: 3px;
+  }
+
+  .chatinput {
+    width: 100%;
+    max-width: 640px;
+    background: rgba(255, 255, 255, 0.06);
+    border: 1px solid rgba(127, 233, 255, 0.35);
+    border-radius: 999px;
+    padding: 9px 14px;
+    font-size: 11px;
+    color: #9db8d6;
+    margin-top: 8px;
+  }
+
+  .tdots i {
+    display: inline-block;
+    width: 5px;
+    height: 5px;
+    border-radius: 50%;
+    background: #7fe9ff;
+    margin-right: 3px;
+    animation: pulse 1s ease-in-out infinite;
+  }
+
+  .tdots i:nth-child(2) { animation-delay: 0.2s; }
+  .tdots i:nth-child(3) { animation-delay: 0.4s; }
+
+  /* ---------- build phase grid (D) ---------- */
+  .buildgrid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 14px;
+    width: 100%;
+  }
+
+  @media (max-width: 680px) {
+    .buildgrid { grid-template-columns: 1fr; }
+  }
+
+  .buildgrid .side {
+    min-height: 260px;
+    max-height: 300px;
+    overflow: hidden;
+  }
+
+  .reveal-wrap {
+    text-align: center;
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+  }
+
+  /* ---------- full website preview (Option D ending) - compact + centered ---------- */
+  .fullpage {
+    width: 100%;
+    max-width: 600px;
+    margin: 0 auto;
+    background: #fff7f3;
+    color: #5a3a2e;
+    border-radius: 10px;
+    overflow: hidden;
+    text-align: left;
+    box-shadow: 0 12px 32px rgba(0, 0, 0, 0.4);
+    font-size: 9.5px;
+  }
+
+  .fp-chrome {
+    background: #101d33;
+    padding: 5px 8px;
+    display: flex;
+    align-items: center;
+    gap: 4px;
+  }
+
+  .fp-chrome i {
+    width: 5px;
+    height: 5px;
+    border-radius: 50%;
+    background: #3ddc7a;
+  }
+
+  .fp-chrome span {
+    color: #9db8d6;
+    font-size: 8px;
+    margin-left: 6px;
+  }
+
+  .fp-nav {
+    display: flex;
+    justify-content: space-between;
+    padding: 6px 12px;
+    background: #fff;
+    border-bottom: 1px solid #f0c9b4;
+  }
+
+  .fp-brand {
+    font-weight: 900;
+    color: #e24035;
+  }
+
+  .fp-links {
+    color: #8a5a44;
+    font-size: 8px;
+  }
+
+  .fp-hero {
+    background: linear-gradient(120deg, #e24035, #f0a93c);
+    color: #fff;
+    padding: 12px;
+  }
+
+  .fp-badge {
+    display: inline-block;
+    background: rgba(255, 255, 255, 0.2);
+    border: 1px solid rgba(255, 255, 255, 0.5);
+    border-radius: 999px;
+    padding: 3px 9px;
+    font-size: 7px;
+    font-weight: 900;
+    letter-spacing: 1px;
+  }
+
+  .fp-hero h2 {
+    font-size: 16px;
+    margin: 4px 0 2px;
+    letter-spacing: 0.5px;
+  }
+
+  .fp-hero p {
+    font-size: 9px;
+    opacity: 0.95;
+  }
+
+  .fp-btn {
+    display: inline-block;
+    background: #fff7f3;
+    color: #e24035;
+    padding: 4px 10px;
+    border-radius: 999px;
+    font-weight: 900;
+    font-size: 8px;
+    margin-top: 6px;
+  }
+
+  .fp-ticker {
+    background: #fff0d6;
+    color: #b3552e;
+    padding: 4px;
+    text-align: center;
+    font-size: 9px;
+    letter-spacing: 3px;
+  }
+
+  .fp-sec {
+    padding: 7px 12px 4px;
+  }
+
+  .fp-label {
+    font-size: 8px;
+    font-weight: 900;
+    letter-spacing: 1.5px;
+    color: #b3552e;
+    border-bottom: 1px dashed #f0c9b4;
+    padding-bottom: 4px;
+    margin-bottom: 5px;
+  }
+
+  .fp-row {
+    display: flex;
+    justify-content: space-between;
+    padding: 2px 0;
+    font-size: 9px;
+  }
+
+  .fp-row b {
+    color: #c2497f;
+  }
+
+  .fp-feats {
+    display: flex;
+    gap: 6px;
+    padding: 5px 12px 7px;
+  }
+
+  .fp-feat {
+    flex: 1;
+    background: #fff;
+    border: 1px solid #f0c9b4;
+    border-radius: 7px;
+    padding: 5px;
+    font-size: 8px;
+  }
+
+  .fp-feat b {
+    display: block;
+    color: #b3552e;
+    margin-bottom: 2px;
+  }
+
+  .fp-review {
+    background: #fff;
+    border: 1px dashed #e2a93c;
+    border-radius: 7px;
+    padding: 6px;
+    margin: 0 12px 7px;
+    font-size: 9px;
+  }
+
+  .fp-stars {
+    color: #e2a93c;
+  }
+
+  .fp-faq {
+    padding: 0 12px 7px;
+    font-size: 8px;
+  }
+
+  .fp-faq div {
+    padding: 3px 0;
+    border-bottom: 1px solid #f5e0d4;
+  }
+
+  .fp-cta {
+    text-align: center;
+    padding: 7px;
+    background: #e24035;
+    color: #fff;
+    font-weight: 900;
+    font-size: 9.5px;
+  }
+
+  .fp-foot {
+    background: #101d33;
+    color: #9db8d6;
+    text-align: center;
+    padding: 6px;
+    font-size: 8px;
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <h1>BUILD LAH! - Showcase options</h1>
+  <span class="warn">LOCAL PREVIEW ONLY - do not deploy</span>
+  <a class="backbtn" href="kiosk.html" onclick="return goBack()" target="_self">← Back to kiosk</a>
+</header>
+
+<div class="tabs">
+  <button class="tab on" data-p="d">Full journey - tap to website</button>
+</div>
+
+<!-- FULL JOURNEY -->
+<div class="panel on" id="p-d">
+  <div class="bar">
+    <div>
+      <h2>Full journey - tap to finished website</h2>
+      <p>Visitor arrives, taps start, types a prompt, AI writes words + code builds, full website appears.</p>
+    </div>
+    <button class="play" data-play="d">Play again</button>
+  </div>
+  <div class="stage" id="s-d"></div>
+</div>
+
+<p class="note">
+  Full visitor journey - attract screen to finished website in one continuous run.
+  Nothing here is on production - local preview only.
+</p>
+
+<script>
+(function () {
+  "use strict";
+
+  const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
+
+  /* each option keeps its own generation token so a replay cancels the old run */
+  const gen = { d: 0 };
+
+  function tabSwitch(name) {
+    document.querySelectorAll(".tab").forEach((t) => {
+      t.classList.toggle("on", t.dataset.p === name);
+    });
+    document.querySelectorAll(".panel").forEach((p) => {
+      p.classList.toggle("on", p.id === "p-" + name);
+    });
+    play(name);
+  }
+
+  document.querySelectorAll(".tab").forEach((t) => {
+    t.onclick = () => tabSwitch(t.dataset.p);
+  });
+  document.querySelectorAll(".play").forEach((b) => {
+    b.onclick = () => play(b.dataset.play);
+  });
+
+  /* ---------------- OPTION A ---------------- */
+  /* real lines lifted from templates.js - the code that actually builds the page */
+  const codeLines = [
+    [{ t: "const TEMPLATES = {", c: "k" }],
+    [{ t: "  food: {", c: "p" }],
+    [{ t: "    label: ", c: "p" }, { t: '"Menu page"', c: "s" }, { t: ",", c: "p" }],
+    [{ t: "    emoji: ", c: "p" }, { t: '"🍜"', c: "s" }, { t: ", fill: ", c: "p" }, { t: '"menu"', c: "s" }, { t: ",", c: "p" }],
+    [{ t: "    head: ", c: "p" }, { t: '"MENU / SERVICES"', c: "s" }, { t: ",", c: "p" }],
+    [{ t: "    defchip: ", c: "p" }, { t: '"🆕 DAILY FRESH"', c: "s" }, { t: ",", c: "p" }],
+    [{ t: "    pageBg: ", c: "p" }, { t: '"#fff7f3"', c: "s" }, { t: ",", c: "p" }],
+    [{ t: "  },", c: "p" }],
+    [{ t: "};", c: "p" }],
+    [{ t: "function pageBits(js, isSample) {", c: "f" }],
+    [{ t: "  const tpl = ", c: "p" }, { t: "pickTemplate", c: "f" }, { t: "(js);", c: "p" }],
+    [{ t: "  const name = js.business_name || ", c: "p" }, { t: '"Your Business"', c: "s" }, { t: ";", c: "p" }],
+    [{ t: "}", c: "p" }],
+    [{ t: "function fullPageHTML(js, isSample, opts) {", c: "f" }],
+    [{ t: "  // inline skins, return full document", c: "c" }],
+    [{ t: "}", c: "p" }],
+  ];
+
+  /* ---------------- FULL JOURNEY ---------------- */
+  async function playD(g) {
+    const G = gen.d;
+    const s = document.getElementById("s-d");
+    s.innerHTML = "";
+
+    const steps = document.createElement("div");
+    steps.className = "jsteps";
+    var labels = ["TAP START", "IDEA", "SECTIONS", "CHAT", "BUILD", "WEBSITE"];
+    labels.forEach((label, i) => {
+      if (i) {
+        const ar = document.createElement("span");
+        ar.className = "jarrow";
+        ar.textContent = ">";
+        steps.appendChild(ar);
+      }
+      const el = document.createElement("span");
+      el.className = "jstep";
+      el.textContent = (i + 1) + " " + label;
+      steps.appendChild(el);
+    });
+    s.appendChild(steps);
+    const js = steps.querySelectorAll(".jstep");
+    const step = (n) => {
+      js.forEach((el, i) => {
+        el.classList.toggle("on", i === n);
+        el.classList.toggle("done", i < n);
+      });
+    };
+
+    function scene(cls) {
+      s.querySelectorAll(".scene").forEach((x) => x.classList.remove("on"));
+      const d = document.createElement("div");
+      d.className = "scene " + cls;
+      s.appendChild(d);
+      requestAnimationFrame(() => d.classList.add("on"));
+      return d;
+    }
+
+    /* --- scene 1 : attract - wait for the actual tap --- */
+    step(0);
+    const at = scene("attract");
+    at.innerHTML =
+      '<div class="attract-logo">BUILD <em>LAH!</em></div>' +
+      '<div class="mascot">✨</div>' +
+      '<div class="attract-sub">Your idea, built into a page in seconds.</div>' +
+      '<button class="start-btn">TAP TO START</button>';
+
+    await new Promise((resolve) => {
+      const btn = at.querySelector(".start-btn");
+      btn.onclick = resolve;
+    });
+    if (g !== G) return;
+
+    /* --- scene 2 : real kiosk catalogue (5 business + 4 general) --- */
+    step(1); /* IDEA */
+    const ch = scene("chooser");
+    ch.innerHTML =
+      '<div class="label">PICK AN IDEA TO START</div>' +
+      '<div style="font-size:9px;color:#6d8aa8;margin-top:-4px;margin-bottom:6px">catalogue preview · animation only</div>' +
+      '<div class="cat-grid" id="d-cat"></div>' +
+      '<div class="typebox" style="font-size:11px;min-height:38px;margin-top:12px"></div>';
+
+    const catalogue = [
+      { icon: "🍜", label: "HAWKER FOOD STALL", blurb: "Menus, daily specials" },
+      { icon: "🛍️", label: "BOUTIQUE / RETAIL", blurb: "Lookbook, products" },
+      { icon: "💅", label: "BEAUTY & CARE", blurb: "Services, booking" },
+      { icon: "🛠️", label: "HOME SERVICES", blurb: "What you fix, rates" },
+      { icon: "📚", label: "TUITION & CLASSES", blurb: "Subjects, schedule" },
+      { icon: "🖼️", label: "MY PORTFOLIO", blurb: "Work, story, contact" },
+      { icon: "🎉", label: "EVENT / FESTIVAL", blurb: "Programme, tickets" },
+      { icon: "📝", label: "BLOG / STORIES", blurb: "Posts, updates" },
+      { icon: "🙋", label: "PERSONAL PAGE", blurb: "About, interests" },
+    ];
+
+    const gridEl = ch.querySelector("#d-cat");
+    function renderCat() {
+      if (g !== G) return;
+      gridEl.innerHTML = "";
+      catalogue.forEach((item, i) => {
+        const card = document.createElement("div");
+        card.className = "cat-card";
+        card.style.animationDelay = i * 70 + "ms";
+        card.innerHTML =
+          '<span class="cat-icon">' + item.icon + "</span>" +
+          '<div class="cat-label">' + item.label + "</div>" +
+          '<div class="cat-blurb">' + item.blurb + "</div>";
+        gridEl.appendChild(card);
+        requestAnimationFrame(() => card.classList.add("show"));
+      });
+    }
+    /* static catalogue display - all nine ideas in one grid, no click handlers;
+       the demo always builds the hawker page */
+    renderCat();
+    await sleep(1400);
+    if (g !== G) return;
+
+    /* visitor picks the hawker stall idea */
+    const first = gridEl.querySelector(".cat-card");
+    first.classList.add("picked");
+    await sleep(700);
+    if (g !== G) return;
+
+    const box = ch.querySelector(".typebox");
+    const typed = "HAWKER FOOD STALL - picked from the catalogue";
+    for (const c of typed) {
+      if (g !== G) return;
+      box.textContent += c;
+      await sleep(45);
+    }
+    await sleep(900);
+    if (g !== G) return;
+
+    /* --- scene 2b : section chips + BUILD THIS PAGE --- */
+    step(2); /* SECTIONS */
+    const sc = scene("sections");
+    sc.innerHTML =
+      '<div class="label">PICK WHAT GOES ON YOUR PAGE</div>' +
+      '<div class="sect-grid" id="d-sects"></div>' +
+      '<button class="build-this">BUILD THIS PAGE</button>' +
+      '<div class="meter" id="d-meter">BUILD POWER · 4 of 9 sections</div>';
+
+    const sects = [
+      ["🍽️", "MENU / ITEMS", 1], ["💲", "PRICE LIST", 1],
+      ["🖼️", "GALLERY", 0], ["⭐", "REVIEWS", 1],
+      ["🎉", "PROMO", 0], ["💬", "CONTACT / ORDER", 1],
+      ["🕘", "OPENING HOURS", 0], ["📅", "BOOKING", 0], ["❓", "FAQ", 0],
+    ];
+    const sectEl = sc.querySelector("#d-sects");
+    sects.forEach((s, i) => {
+      const c = document.createElement("div");
+      c.className = "sect-chip" + (s[2] ? " on" : "");
+      c.style.animationDelay = i * 55 + "ms";
+      c.textContent = s[0] + " " + s[1];
+      sectEl.appendChild(c);
+      requestAnimationFrame(() => c.classList.add("show"));
+    });
+    await sleep(1500);
+    if (g !== G) return;
+
+    /* visitor adds PROMO - build power goes up */
+    const promoChip = sectEl.querySelectorAll(".sect-chip")[4];
+    promoChip.classList.add("on");
+    sc.querySelector("#d-meter").textContent = "BUILD POWER · 5 of 9 sections";
+    await sleep(600);
+    if (g !== G) return;
+
+    sc.querySelector(".build-this").click();
+    await sleep(700);
+    if (g !== G) return;
+
+    /* --- scene 2c : real chat (name + details + AI reply) --- */
+    step(3); /* CHAT */
+    const cs = scene("chat");
+    cs.innerHTML =
+      '<div class="label">CHAT - ADD YOUR DETAILS</div>' +
+      '<div class="chatlog" id="d-log"></div>' +
+      '<div class="chatinput" id="d-input"></div>';
+    const log = cs.querySelector("#d-log");
+    const input = cs.querySelector("#d-input");
+
+    function bubble(cls, text, sub) {
+      const b = document.createElement("div");
+      b.className = "bub " + cls;
+      b.innerHTML = text + (sub ? "<small>" + sub + "</small>" : "");
+      log.appendChild(b);
+      requestAnimationFrame(() => b.classList.add("show"));
+      return b;
+    }
+
+    bubble("ai", "Great choice! Your hawker page is ready. What is your stall called?", "Belle");
+    await sleep(1000);
+    if (g !== G) return;
+
+    input.textContent = "Ah Seng Laksa";
+    await sleep(500);
+    bubble("you", "Ah Seng Laksa");
+    await sleep(400);
+    bubble("ai", "Ah Seng Laksa — nice! Add more details or build your page now.", "Belle · renamed instantly");
+    await sleep(1000);
+    if (g !== G) return;
+
+    input.textContent = "Open 9am to 5pm at Toa Payoh";
+    await sleep(500);
+    bubble("you", "Open 9am to 5pm at Toa Payoh");
+    await sleep(600);
+
+    const dots = document.createElement("div");
+    dots.className = "bub ai";
+    dots.innerHTML = '<span class="tdots"><i></i><i></i><i></i></span>';
+    log.appendChild(dots);
+    requestAnimationFrame(() => dots.classList.add("show"));
+    await sleep(900);
+    if (g !== G) return;
+
+    dots.remove();
+    bubble("ai", "Noted! 9am-5pm at Toa Payoh — added to your page.", "Belle · SEA-LION API");
+    await sleep(1200);
+    if (g !== G) return;
+
+    /* --- scene 3 : build (A + C together) --- */
+    step(4); /* BUILD */
+    const bu = scene("build");
+    const grid = document.createElement("div");
+    grid.className = "buildgrid";
+    grid.innerHTML =
+      '<div class="side"><h3>AI WRITES THE WORDS</h3><div id="d-left"></div></div>' +
+      '<div class="side"><h3>LOCAL CODE BUILDS THE PAGE</h3>' +
+        '<div class="term" id="d-term" style="min-height:180px;font-size:10px;padding:8px"></div>' +
+        '<div class="buildbar"><i id="d-bar"></i></div>' +
+      "</div>";
+    bu.appendChild(grid);
+
+    const left = document.getElementById("d-left");
+    const term = document.getElementById("d-term");
+    const bar = document.getElementById("d-bar");
+
+    const words = ["laksa stall", "fresh daily", "curry puff", "$4.90", "Toa Payoh"];
+    for (const w of words) {
+      if (g !== G) return;
+      const c = document.createElement("span");
+      c.className = "chip";
+      c.textContent = w;
+      left.appendChild(c);
+      await sleep(180);
+      c.classList.add("show");
+      await sleep(380);
+    }
+    if (g !== G) return;
+
+    for (const line of codeLines) {
+      if (g !== G) return;
+      const row = document.createElement("div");
+      row.className = "cline";
+      term.appendChild(row);
+      for (const part of line) {
+        const span = document.createElement("span");
+        span.className = part.c;
+        row.appendChild(span);
+        for (const ch2 of part.t) {
+          if (g !== G) return;
+          span.textContent += ch2;
+          await sleep(12);
+        }
+      }
+      bar.style.width = Math.min(100, (term.children.length / codeLines.length) * 100) + "%";
+      await sleep(110);
+    }
+    await sleep(700);
+    if (g !== G) return;
+
+    /* --- scene 4 : full website ready --- */
+    step(5); /* WEBSITE */
+    s.style.minHeight = "640px";
+    const rv = scene("reveal");
+    rv.innerHTML = '<div class="reveal-wrap">' +
+      '<div class="fullpage pop">' +
+        '<div class="fp-chrome"><i></i><i></i><i></i><span>ahsenglaksa.buildlah.page</span></div>' +
+        '<div class="fp-nav"><div class="fp-brand">🍜 Ah Seng Laksa</div>' +
+          '<div class="fp-links">Menu · Reviews · FAQ · Contact</div></div>' +
+        '<div class="fp-hero"><span class="fp-badge">🆕 DAILY FRESH</span>' +
+          '<h2>FRESH LAKSA, EVERY DAY</h2>' +
+          '<p>Warm, friendly, made the Singapore way. Kopi, teh and familiar tastes.</p>' +
+          '<span class="fp-btn">ENQUIRE NOW</span></div>' +
+        '<div class="fp-ticker">🍜 ☕ 🧁 🍩 🥟 🍚</div>' +
+        '<div class="fp-sec"><div class="fp-label">MENU / SERVICES</div>' +
+          '<div class="fp-row"><span>🍜 Signature Laksa</span><b>$4.90</b></div>' +
+          '<div class="fp-row"><span>🥟 Curry Puff</span><b>$2.00</b></div>' +
+          '<div class="fp-row"><span>☕ Kopi / Teh</span><b>$1.50</b></div></div>' +
+        '<div class="fp-feats">' +
+          '<div class="fp-feat"><b>🍜 Fresh daily</b>Cooked same day, never reheated.</div>' +
+          '<div class="fp-feat"><b>☕ Local flavours</b>Kopi, teh and familiar tastes.</div>' +
+          '<div class="fp-feat"><b>🚚 Island delivery</b>Hot and on time, island-wide.</div>' +
+        "</div>" +
+        '<div class="fp-review"><span class="fp-stars">★★★★★</span><br>' +
+          '"Always fresh, and the queue moves fast" - sample review (labelled)</div>' +
+        '<div class="fp-faq"><div class="fp-label">FAQ</div>' +
+          '<div>Q: Do you cater events?  A: Yes - tell us the date and headcount.</div>' +
+          '<div>Q: Can I order by WhatsApp?  A: Yes - message us anytime.</div></div>' +
+        '<div class="fp-cta">💬 ENQUIRE NOW</div>' +
+        '<div class="fp-foot">Made with BUILD LAH! - AI wrote the words, local code built the page</div>' +
+      "</div>" +
+      '<div class="done pop" style="margin-top:4px">BUILD COMPLETE - page ready</div>' +
+      '<div class="attract-sub" style="margin-top:2px">From a tap to a full website. That is BUILD LAH!</div>' +
+      "</div>";
+  }
+  function play(name) {
+    gen[name]++;
+    if (name === "d") playD(gen.d);
+  }
+
+  /* kick off the journey */
+  play("d");
+})();
+
+/* go back to the kiosk page (where the built page + QR scanner lives).
+   if this tab was opened from the kiosk, close it so the kiosk tab comes
+   back to front with the built page intact; otherwise navigate there. */
+function goBack() {
+  try { window.close(); } catch (_) {}
+  /* if close was blocked (direct access), the link navigates to kiosk.html */
+  return true;
+}
+</script>
+</body>
+</html>

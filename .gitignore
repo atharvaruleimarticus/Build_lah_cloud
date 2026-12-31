@@ -1,0 +1,23 @@
+# Secrets and local environment
+.env*
+!.env.example
+.vercel
+node_modules/
+__pycache__/
+
+# Supabase local temp
+supabase/.temp/
+
+# Local submission deliverables (documentation + source archive) - not repo source
+Final Submission/
+
+# Local-only / historical material (kept on disk, not in the repository)
+.vscode/
+Extra/
+Bells_Branding/
+docs/CLOUD_VS_LOCAL.docx
+docs/key.txt
+bells-logo-animation.html
+bells-qr.png
+character-head.png
+*.code-workspace

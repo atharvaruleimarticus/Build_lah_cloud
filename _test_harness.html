@@ -1,0 +1,792 @@
+<!doctype html>
+<!-- ============================================================================
+     BUILD LAH! — _test_harness.html (QA only, never linked from the kiosk)
+     Drives the REAL kiosk inside an iframe with REAL clicks and the REAL
+     hosted SEA-LION API. Open it through a local static server, never as a file:
+
+       python -m http.server 8123 --directory "C:\...\BUILD LAH cloud"
+       http://127.0.0.1:8123/_test_harness.html
+
+     The page title becomes "HARNESS ALL PASS" when every check is green.
+
+     CHECK MAP
+       1  attract -> choose (start button + Belle tap), mascot + consent cards
+       3  catalogue: business + general tabs, nine distinct page looks
+       4  idea -> section picker, power meter, chip toggles
+       5  confirm -> chat with a deterministic, style-locked plan
+       6  name-only reply renames instantly; detail reply uses real SEA-LION
+       7  loading bubble always clears; build completes with no waiting
+       8  reveal: AI label, picked sections only, chosen style + motif
+       9  standalone page + scroll features
+      10  theme + scope safeguards (including polite game decline)
+      11  RESET wipes state; no game code or DOM anywhere
+      12  empty-send guard
+      13  DEMO sample path + SAMPLE disclosure
+      14  ?screen deep links
+      ============================================================================ -->
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <title>HARNESS RUNNING</title>
+    <style>
+      body { background: #0a1628; color: #cfe9ff; font: 13px Consolas, monospace; padding: 14px; }
+      #out { white-space: pre-wrap; line-height: 1.7; }
+      iframe { width: 1500px; height: 880px; border: 1px solid #345; margin-top: 12px; }
+    </style>
+  </head>
+  <body>
+    <h3>BUILD LAH! — full runtime harness (real clicks, real SEA-LION API)</h3>
+    <pre id="out">starting…</pre>
+    <iframe id="k" src="kiosk.html?v=207&nopublish=1"></iframe>
+    <script>
+      "use strict";
+      const outLines = [];
+      let bad = 0;
+      const P = (s) => {
+        outLines.push(s);
+        document.getElementById("out").textContent = outLines.join("\n");
+      };
+      const OK = (c, m) => {
+        if (!c) bad++;
+        P((c ? "PASS " : "FAIL ") + m);
+        document.title = bad ? "HARNESS " + bad + " FAIL" : "HARNESS RUNNING";
+      };
+      const DONE = () => {
+        P(bad ? "RESULT: " + bad + " RUNTIME FAIL(URES)" : "RESULT: ALL RUNTIME CHECKS PASS");
+        document.title = bad ? "HARNESS " + bad + " FAIL" : "HARNESS ALL PASS";
+      };
+      const until = (fn, ms, label) =>
+        new Promise((res, rej) => {
+          const t0 = Date.now();
+          const t = setInterval(() => {
+            let v = null;
+            try { v = fn(); } catch (_) {}
+            if (v) { clearInterval(t); res(v); }
+            else if (Date.now() - t0 > ms) { clearInterval(t); rej(new Error("TIMEOUT " + label)); }
+          }, 300);
+        });
+      const click = (doc, sel) => {
+        const b = doc.querySelector(sel);
+        if (!b) throw new Error("no element: " + sel);
+        b.click();
+        return b;
+      };
+      const clickText = (doc, sel, txt) =>
+        [...doc.querySelectorAll(sel)].find((b) => (b.textContent || "").includes(txt));
+
+      (async () => {
+        const f = document.getElementById("k");
+        await until(() => {
+          try {
+            return f.contentWindow && typeof f.contentWindow.startKiosk === "function" &&
+              f.contentDocument.getElementById("s1") ? true : false;
+          } catch (_) { return false; }
+        }, 15000, "kiosk scripts ready");
+        const w = f.contentWindow, d = w.document;
+        const on = (n) => d.getElementById("s" + n).classList.contains("on");
+        const soFar = () => d.querySelectorAll("#log .cbub").length;
+
+        /* ---- 1. attract -> choose ---- */
+        click(d, "#s1 .btn.primary");
+        await until(() => on(2), 5000, "s2 chooser");
+        OK(on(2), "TAP TO START → choose screen");
+        OK(
+          !!d.querySelector("#chooseGrid .choosebig") &&
+            d.getElementById("catalogPanel").hidden === true &&
+            !d.getElementById("catalogTabs"),
+          "chooser opens with the catalogue",
+        );
+        const belleLogo = d.querySelector("#belleWave .belle-char img.belle-logo");
+        OK(!!belleLogo && /bells-logo\.png$/.test(belleLogo.getAttribute("src") || ""), "BELLS logo bundled locally");
+        OK(typeof w.bellePeek === "function", "Belle peek API available");
+        OK(
+          w.eval('typeof checkBrainHealth === "function" && !!document.getElementById("brainHealth")'),
+          "startup AI brain health badge is wired to the attract screen",
+        );
+        OK(
+          typeof w.speakLine === "function" &&
+            (w.eval('document.querySelectorAll(\'script[src*="belle.js"]\').length') === 1),
+          "pre-recorded voice hook available with browser TTS fallback",
+        );
+        OK(
+          w.eval(
+            'speak.toString().indexOf("en[-_]SG") > -1 && speak.toString().indexOf("en[-_]GB") > -1',
+          ),
+          "Singapore English voice preferred over generic English",
+        );
+        OK(
+          w.eval('speak.toString().indexOf("female") > -1 && speak.toString().indexOf("male") > -1'),
+          "browser TTS prefers a female voice, never a male default",
+        );
+        OK(
+          w.eval('speak.toString().indexOf("u.rate = 0.96") > -1 && speak.toString().indexOf("u.pitch = 1.05") > -1'),
+          "speech is slower and less high-pitched for a smoother delivery",
+        );
+        OK(
+          w.eval('speakLine.toString().indexOf("BELLE_AUDIO_V") > -1'),
+          "voice files are cache-busted so replaced audio always reloads",
+        );
+        OK(
+          w.eval('BELLE_AUDIO_V >= 100'),
+          "Luna voice pack cache key bumped so all MP3s reload",
+        );
+        OK(
+          w.eval(
+            'speakLine.toString().indexOf("pendingVoice") > -1 && typeof bindAudioUnlock === "function"',
+          ),
+          "blocked recordings retry on the next tap",
+        );
+        OK(
+          w.eval('BELLE_GREETINGS.every(function(g){return !/\\b(lah|shiok|leh)\\b/i.test(g);})'),
+          "Belle greetings use English only",
+        );
+        const waveBelle = d.querySelector("#belleWave .belle-char.pose-wave");
+        OK(
+          !!waveBelle && !!waveBelle.querySelector(".belle-face .belle-eye") &&
+            !!waveBelle.querySelector(".belle-legs .belle-boot") && !!waveBelle.querySelector(".belle-name"),
+          "BELLS character has face, legs + name tag",
+        );
+        waveBelle.dispatchEvent(new w.PointerEvent("pointerdown", { bubbles: true }));
+        OK(
+          waveBelle.classList.contains("belle-react") && !!waveBelle.querySelector(".belle-greet.show"),
+          "tapping Belle triggers the happy bounce + greeting",
+        );
+        OK(!!d.querySelector("#belleChoose .belle-char.pose-wave img.belle-logo"), "Belle mounted on the chooser");
+
+        /* ---- 3. catalogue + nine distinct page looks ---- */
+        clickText(d, "#chooseGrid .choosebig", "CATALOGUE").click();
+        OK(
+          !d.getElementById("catalogPanel").hidden &&
+            d.querySelectorAll("#catalogItems .cidea").length === 9,
+          "one catalogue grid shows all nine ideas (business + general merged)",
+        );
+        clickText(d, "#catalogItems .cidea", "EVENT / FESTIVAL").click();
+        const eg = [...d.querySelectorAll("#sectionOpts .sect b")].map((b) => b.textContent);
+        OK(
+          eg.length === 9 && eg.includes("PROGRAMME") && eg.includes("TICKETS") &&
+            eg.includes("HOW TO JOIN") && !eg.includes("MENU / ITEMS"),
+          "general ideas get contextual chips: festival asks for programme/tickets, not menu",
+        );
+        clickText(d, "#sectionPanel .btn", "BACK").click();
+        const combos = w.eval(
+          "Object.keys(CATALOG).reduce((a,t)=>a.concat(CATALOG[t].map(i=>[i.template,i.style,i.layout,i.motif].join('|'))),[])",
+        );
+        OK(
+          combos.length === 9 && new Set(combos).size === 9 &&
+            w.eval("Object.keys(TEMPLATES).length") === 9 &&
+            ["portfolio", "event", "blog", "personal"].every((k) => w.eval("!!TEMPLATES." + k)),
+          "nine ideas map to nine distinct page templates / looks",
+        );
+
+        /* ---- 4. idea -> section picker ---- */
+        clickText(d, "#catalogItems .cidea", "HAWKER FOOD").click();
+        OK(
+          !d.getElementById("sectionPanel").hidden &&
+            d.querySelectorAll("#sectionOpts .sect").length === 9 &&
+            d.querySelectorAll("#sectionOpts .sect.on").length === 4,
+          "idea opens nine section chips with four useful defaults",
+        );
+        const power0 = d.getElementById("choosePower").textContent;
+        clickText(d, "#sectionOpts .sect", "PROMO").click();
+        OK(
+          d.getElementById("choosePower").textContent !== power0 &&
+            d.querySelectorAll("#sectionOpts .sect.on").length === 5,
+          "tapping a section updates the Build Power meter",
+        );
+        const cb = d.getElementById("confirmIdea").getBoundingClientRect();
+        OK(
+          d.querySelectorAll("#sectionPanel #confirmIdea").length === 1 &&
+            cb.bottom <= window.innerHeight && cb.top >= 0,
+          "one BUILD THIS PAGE button, fully visible on screen",
+        );
+
+        /* ---- 5. confirm -> deterministic style-locked plan ---- */
+        click(d, "#confirmIdea");
+        await until(() => on(3), 5000, "chat after idea");
+        const lj0 = w.eval("latestJSON");
+        OK(
+          on(3) && d.getElementById("buildBar").style.display === "flex" && lj0 &&
+            lj0.template === "food" && lj0.style === "symposium" && lj0.layout === "cards" &&
+            lj0.motif === "heartland" && lj0._idea === "food" &&
+            lj0._sections.indexOf("faq") === -1 && lj0._sections.indexOf("features") > -1,
+          "plan reaches chat with the picked idea's look + sections",
+        );
+        OK(
+          lj0.website_type === "food",
+          "website_type alias lands in the plan",
+        );
+        OK(
+          w.eval('parseIntent("I run a bakery").website_type === "food" && chipPlan("I run a bakery").website_type === "food"'),
+          "router exposes website_type for mentor's JSON key",
+        );
+        OK(
+          (d.getElementById("chatInput").value || "").includes("hawker stall") &&
+            (d.getElementById("log").textContent || "").includes("GALLERY") &&
+            d.querySelectorAll("#chips .persona").length === 5,
+          "chat prefill, section summary and suggestions are ready",
+        );
+
+        /* ---- 6. name instant + real AI detail ---- */
+        d.getElementById("chatInput").value = "Ah Seng Laksa";
+        const you0 = d.querySelectorAll("#log .cbub.you").length;
+        clickText(d, "#s3 .btn", "SEND").click();
+        await until(() => w.eval("latestJSON.business_name") === "Ah Seng Laksa", 3000, "instant rename");
+        OK(
+          d.querySelectorAll("#log .cbub.you").length === you0 + 1 &&
+            !d.querySelector("#log .tdots") &&
+            w.eval("latestJSON.style") === "symposium" && w.eval("latestJSON.motif") === "heartland",
+          "name-only reply renames instantly, keeps the look, no loading bubble",
+        );
+        d.getElementById("chatInput").value =
+          "open 9am to 5pm at Toa Payoh, also sell curry puff at $2, 10% off first visit";
+        const you1 = d.querySelectorAll("#log .cbub.you").length;
+        clickText(d, "#s3 .btn", "SEND").click();
+        OK(d.querySelectorAll("#log .cbub.you").length === you1 + 1, "your bubble appears instantly");
+        await until(
+          () => d.querySelectorAll("#log .cbub.you").length === you1 + 1 &&
+            !d.querySelector("#log .tdots") && soFar() > you1 + 1,
+          200000, "SEA-LION detail answer",
+        );
+        const lj = w.eval("latestJSON");
+        OK(
+          !!lj && lj.template === "food" && lj.style === "symposium" && lj.motif === "heartland" &&
+            lj.business_name === "Ah Seng Laksa" && lj._idea === "food" &&
+            !d.querySelector("#log .tdots"),
+          "AI answered and kept the chosen look; loading bubble cleared",
+        );
+        OK(
+          w.eval(
+            'clampAIPlan({items:[],promo:null},"open 9am to 5pm at Toa Payoh, also sell curry puff at $2, 10% off first visit",null).location==="Toa Payoh"',
+          ),
+          "chat facts are extracted deterministically, independent of the model",
+        );
+        OK(
+          w.eval(
+            'isFreshBuild("create new website for my gaming Cafe") && !isFreshBuild("also sell curry puff at $2")',
+          ),
+          "a new build request is not treated as a detail on the old catalogue pick",
+        );
+        OK(
+          w.eval('!chipPlan("create new website for my gaming Cafe").irrelevant'),
+          "gaming cafe build words are not flagged as unrelated",
+        );
+
+        /* ---- 7. build completes without waiting ---- */
+        w.eval(
+          'latestJSON = clampAIPlan(latestJSON || {items:[]}, "open 9am to 5pm at Toa Payoh, also sell curry puff at $2, 10% off first visit", null)',
+        );
+        clickText(d, "#buildBar .btn", "BUILD MY PAGE").click();
+        OK(!d.querySelector("#log .tdots"), "BUILD clears every typing bubble");
+        await until(() => on(5), 60000, "s5 reveal");
+        OK(
+          d.getElementById("pct").textContent.includes("BUILD COMPLETE"),
+          "progress ends at 100% · BUILD COMPLETE (no waiting area)",
+        );
+        OK(d.getElementById("pv").children.length >= 8, "revealed page fully assembled");
+        const pvHtml = d.getElementById("pv").innerHTML || "";
+        OK(pvHtml.includes("AI-GENERATED"), "AI-GENERATED label present");
+        OK(
+          pvHtml.includes("preparing your phone link") &&
+            !pvHtml.includes("opened on YOUR phone"),
+          "QR copy is honest: no false claim that the page opened on a phone",
+        );
+        OK(
+          w.eval(
+            '(function(){drawLiveQR("https://example.com/p/x");var r=document.querySelector("#pv .qrrow.live");return !!r&&!!r.querySelector("canvas")&&/SCAN TO OPEN/.test(r.textContent);})()',
+          ),
+          "real QR replaces the dummy in the generated-page preview",
+        );
+        OK(
+          w.eval(
+            'fullPageHTML({business_name:"Local",_n:1},false).indexOf("<div class=\\"qrcube\\"") === -1 && fullPageHTML({business_name:"Local",_n:1},false).includes("LOCAL PREVIEW")',
+          ),
+          "local full-page preview has no fake scanner",
+        );
+        OK(
+          (d.getElementById("pv").className || "").includes("motif-heartland") &&
+            (d.getElementById("pv").className || "").includes("pstyle-symposium"),
+          "chosen vibe + style paint the finished page",
+        );
+        OK(pvHtml.includes("WHY CHOOSE") && !pvHtml.includes("GOOD TO KNOW"), "picked sections shown, unpicked FAQ hidden");
+        const pvLow = pvHtml.toLowerCase();
+        OK(
+          pvLow.includes("curry puff") && pvLow.includes("$2") &&
+            pvLow.includes("toa payoh") && pvLow.includes("9am to 5pm") && pvLow.includes("10% off"),
+          "chat-added details appear in the final webpage, not just in chat",
+        );
+        OK(d.getElementById("count").style.display === "none", "auto-reset stays off (manual RESET only)");
+        OK(!d.getElementById("s6") && !d.querySelector('script[src*="games.js"]') &&
+           !w.eval("typeof gameBits !== 'undefined'") && !w.eval("typeof gamePageHTML !== 'undefined'"),
+          "no game screen and no game code in the kiosk");
+
+        /* ---- 8. souvenir badge + plain process map ---- */
+        clickText(d, "#s5 .revealextras .btn", "MY BUILDER BADGE").click();
+        const blogo = d.querySelector("#badgeArt img.badge-logo");
+        OK(
+          !d.getElementById("badgePanel").hidden &&
+            !!blogo && /bells-logo\.png$/.test(blogo.getAttribute("src") || "") &&
+            d.getElementById("badgeName").textContent === "Ah Seng Laksa",
+          "builder badge opens with the official BELLS logo + built page name",
+        );
+        OK(
+          d.querySelectorAll("#badgeStyles .bstyle").length === 5 &&
+            (d.getElementById("badgeTip").textContent || "").includes("SUGGESTION"),
+          "five badge shapes offered with a live design suggestion",
+        );
+        const cs = w.getComputedStyle(d.getElementById("badgeArt"));
+        OK(
+          cs.paddingTop === cs.paddingBottom && cs.paddingLeft === cs.paddingRight,
+          "badge layout is symmetrical (equal padding on all sides)",
+        );
+        clickText(d, "#badgeStyles .bstyle", "RIBBON").click();
+        OK(
+          (d.getElementById("badgeArt").className || "").includes("style-ribbon") &&
+            d.querySelectorAll("#badgeStyles .bstyle.on").length === 1,
+          "badge style switcher works (five completion-badge looks)",
+        );
+        clickText(d, "#badgeStyles .bstyle", "MODERN").click();
+        OK((d.getElementById("badgeArt").className || "").includes("style-modern"), "modern badge look works");
+        clickText(d, "#badgeStyles .bstyle", "SEAL").click();
+        OK(
+          (d.getElementById("badgeArt").className || "").includes("style-seal") &&
+            (d.getElementById("badgeTip").textContent || "").includes("symmetrical"),
+          "seal badge is round, balanced and explained",
+        );
+        clickText(d, "#badgeStyles .bstyle", "SHIELD").click();
+        OK(
+          (d.getElementById("badgeArt").className || "").includes("style-shield") &&
+            (d.getElementById("badgeTip").textContent || "").includes("official BELLS crest"),
+          "shield badge is the official-crest suggestion",
+        );
+        OK(
+          w.eval(
+            '(function(){var a=document.getElementById("badgeArt");setBadgeStyle("crest");var c=getComputedStyle(a).clipPath;setBadgeStyle("modern");var m=getComputedStyle(a).clipPath;setBadgeStyle("seal");var s=getComputedStyle(a).borderRadius;setBadgeStyle("shield");var sh=getComputedStyle(a).clipPath;return c!=="none"&&m!=="none"&&s==="50%"&&sh!=="none";})()',
+          ),
+          "all badge styles use real badge shapes, not plain cards",
+        );
+        OK(typeof w.downloadBadge === "function", "badge can be saved offline as a PNG");
+        clickText(d, "#badgePanel .btn", "CLOSE").click();
+        OK(d.getElementById("badgePanel").hidden, "badge panel closes");
+
+        /* ---- 9. standalone page + scroll features ---- */
+        let fpOk = false, fpErr = "";
+        try {
+          const h = w.fullPageHTML(w.eval("latestJSON"), w.eval("wasSample"));
+          fpOk = typeof h === "string" && h.length > 500 && h.indexOf("motif-heartland") > -1 &&
+            h.indexOf("GOOD TO KNOW") === -1;
+        } catch (e) { fpErr = e.message; }
+        OK(fpOk, "standalone page carries the picked skin and section filter (" + (fpErr || "ok") + ")");
+        const modern = w.eval(
+          'fullPageHTML({business_name:"Modern Cafe", business_type:"cafe", template:"food", style:"solid", layout:"cards", items:[{name:"Kopi",price:"$4"},{name:"Toast",price:"$5"}], _n:3}, false)',
+        );
+        OK(
+          modern.indexOf("readbar") > -1 && modern.indexOf("stickycta") > -1 &&
+            modern.indexOf("IntersectionObserver") > -1 && (modern.match(/class="tcard"/g) || []).length === 3 &&
+            modern.indexOf('class="ribbon">POPULAR') > -1,
+          "generated page has progress bar, scroll reveal, sticky CTA, 3 reviews + popular ribbon",
+        );
+
+        /* ---- 9b. take-home QR + badge on the published page ---- */
+        OK(w.eval('typeof qrcode === "function"'), "local QR encoder is bundled (no CDN)");
+        OK(
+          w.eval(
+            'typeof buildBadgeCanvas === "function" && typeof drawLiveQR === "function" && typeof publishPage === "function"',
+          ),
+          "publish, QR draw and badge canvas helpers are present",
+        );
+        const pubHtml = w.eval(
+          'fullPageHTML({business_name:"Phone Cafe",business_type:"cafe",template:"food",items:[{name:"Kopi",price:"$4"}],_n:1},false,{published:true,style:"shield",logoData:"data:image/png;base64,AA"})',
+        );
+        OK(
+          pubHtml.indexOf("takebadge") > -1 &&
+            pubHtml.indexOf("SAVE BADGE") > -1 &&
+            pubHtml.indexOf("tbPng") > -1 &&
+            pubHtml.indexOf("data:image/png;base64,AA") > -1 &&
+            pubHtml.indexOf("LIVE COPY") > -1 &&
+            pubHtml.indexOf("kept 30 days") > -1 &&
+            pubHtml.indexOf("nothing stored") === -1,
+          "published page ends with a phone-saveable badge and honest 30-day copy",
+        );
+        OK(
+          pubHtml.indexOf('id="tbStyles"') > -1 &&
+            ["CREST", "RIBBON", "MODERN", "SEAL", "SHIELD"].every((s) => pubHtml.indexOf(">" + s + "</button>") > -1) &&
+            pubHtml.indexOf("addEventListener(\"click\"") > -1,
+          "take-away page lets the visitor pick a badge style before saving",
+        );
+        OK(
+          pubHtml.indexOf("DOWNLOAD HTML") === -1 &&
+            pubHtml.indexOf('id="tbDownload"') === -1 &&
+            pubHtml.indexOf("FINAL POLISH") > -1,
+          "take-away page has no download button and carries final visual polish",
+        );
+        OK(
+          pubHtml.indexOf('id="tbStamp"') > -1 &&
+            pubHtml.indexOf('id="tbConfetti"') > -1 &&
+            pubHtml.indexOf("stampPop") > -1 &&
+            pubHtml.indexOf("confettiFall") > -1,
+          "take-away page has a completion stamp and confetti effect",
+        );
+        OK(
+          pubHtml.indexOf('class="dl-fab"') > -1 &&
+            pubHtml.indexOf('href="?download=1"') > -1,
+          "take-away page has a user-tapped download button",
+        );
+        OK(
+          w.eval('buildBadgeCanvas.toString().indexOf("painted")>-1 && buildBadgeCanvas.toString().indexOf("setTimeout")>-1 && buildBadgeCanvas.toString().indexOf("catch (_) {}")>-1') &&
+            pubHtml.split('badge.classList.add("seen")').length - 1 >= 2,
+          "iOS fallbacks exist for stalled image load and missing observer",
+        );
+        OK(
+          pubHtml.indexOf('addEventListener("touchend"') > -1 &&
+            pubHtml.indexOf('c.style.display="none"') > -1,
+          "iOS touch taps work and the floating CTA cannot cover badge buttons",
+        );
+        OK(
+          pubHtml.indexOf("bells.sg/courses") > -1 &&
+            pubHtml.indexOf("Know more") > -1 &&
+            pubHtml.indexOf("6473 3936") === -1,
+          "published page keeps Know more but drops the old enquiry line",
+        );
+        OK(
+          pubHtml.indexOf('fab.textContent="✓"') > -1 &&
+            pubHtml.indexOf('fab.style.background="#1b7f3b"') > -1,
+          "download button shows saved state after tap",
+        );
+        OK(
+          w.eval('badgeSectionHTML.toString().indexOf("opts.badgeData")>-1'),
+          "published badge has a pre-rendered image for JS-disabled previews",
+        );
+        OK(
+          w.eval(
+            '(function(){var b=document.getElementById("liveQR");drawLiveQR("https://example.com/p/abc");return b.classList.contains("on")&&!!b.querySelector("canvas")&&b.querySelector("canvas").width>100;})()',
+          ),
+          "real QR canvas is drawn locally from a link",
+        );
+
+        /* ---- 9. theme + scope safeguards ---- */
+        const genHtml = w.eval(
+          '["portfolio","event","blog","personal"].map(k=>fullPageHTML({business_name:"General Page",template:k,_n:1},false).indexOf("tpl-"+k)>-1)',
+        );
+        OK(genHtml.every(Boolean), "all four general templates render with their own distinct tpl- skin");
+        OK(
+          w.eval(
+            '["portfolio","event","blog","personal"].every(function(k){var b=pageBits({business_name:"General Page",template:k,_n:1},false);return !/SEE MENU/.test(b.hero)&&!/<a href="#menu">Menu<\\/a>/.test(b.nav);})',
+          ),
+          "general pages use their own section labels, not SEE MENU",
+        );
+        const mb = w.eval('pageBits({business_name:"Dragon Arena", motif:"dragon", _n:1}, false)');
+        OK(mb.motif === "dragon" && mb.hero.indexOf("art-dragon") > -1 && mb.hero.indexOf("DRAGON-INSPIRED") > -1,
+          "themed business maps to dragon motif art + badge");
+        const badM = w.eval('pageBits({motif:"<img src=x>", _n:1}, false)');
+        OK(badM.motif === "none" && w.eval('pickMotif("","space academy")') === "cosmos",
+          "garbage motif clamped; plain theme text still routes by keyword");
+        const ninjaHtml = w.eval('fullPageHTML({business_name:"Ninja Gear", motif:"ninja", theme_label:"NINJA-INSPIRED", _n:1}, false)');
+        OK(ninjaHtml.indexOf("motif-ninja") > -1 && ninjaHtml.indexOf("#ff7a18") > -1 &&
+          w.eval('pickMotif("","naruto themed clothes")') === "ninja",
+          "ninja theme drives the palette + keyword route");
+        const benCafe = w.eval('parseIntent("build me a ben 10 themed cafe")');
+        const benCafeHtml = w.eval(
+          'fullPageHTML({business_name:"Alien Cafe", business_type:"cafe", template:"food", motif:"anime", theme_label:"BEN 10-INSPIRED", theme_colors:["#1f9d55","#ffd400","#0b2a4a"], theme_emoji:"🟢⚡👽", _prompt:"ben 10 themed cafe", _n:1}, false)',
+        );
+        OK(benCafe.route === "business" && benCafe.template === "food" && benCafe.motif === "anime" &&
+          benCafeHtml.indexOf("themepal") > -1 && benCafeHtml.indexOf("#1f9d55") > -1,
+          "Ben 10 cafe keeps the food template but gets Ben 10 colours + label");
+        const alienIntent = w.eval(
+          'parseIntent("create a webpage for my cafe and the theme should be aliens")',
+        );
+        const alienHtml = w.eval(
+          'fullPageHTML({business_name:"Alien Cafe",business_type:"cafe",template:"food",motif:"alien",theme_label:"ALIEN-INSPIRED",_n:1},false)',
+        );
+        OK(
+          alienIntent.route === "business" && alienIntent.template === "food" &&
+            alienIntent.motif === "alien" && alienHtml.indexOf("motif-alien") > -1 &&
+            alienHtml.indexOf("ALIEN-INSPIRED") > -1,
+          "aliens theme maps to alien motif art + badge",
+        );
+        const unknown = w.eval('pickMotif("", "vintage clockwork detective cartoon theme")');
+        const customHtml = w.eval('fullPageHTML({business_name:"Clockwork Riders", motif:"custom", theme_label:"CUSTOM-INSPIRED", _prompt:"vintage clockwork detective cartoon theme", _n:1}, false)');
+        OK(unknown === "custom" && customHtml.indexOf("motif-custom") > -1 && customHtml.indexOf("hsl(") > -1,
+          "unknown theme gets a unique generated custom skin");
+        OK(
+          w.eval(
+            'clampAIPlan({items:[]},"for couples should have extra discount in my boutique",null).promo.toLowerCase().indexOf("extra discount")>-1',
+          ),
+          "extra discount typed in chat is captured as a real promo",
+        );
+        OK(
+          w.eval(
+            'clampAIPlan({items:[]},"I run a beauty salon called Black Beauty",{template:"beauty",_idea:"beauty",business_name:"Glow Corner",promo:null,location:null}).business_name==="Black Beauty"',
+          ),
+          "visitor's typed business name overrides the catalogue default",
+        );
+        OK(
+          w.eval(
+            '[["I run a beauty salon called Black Beauty","Black Beauty"],["my boutique is named The Curious Stitch","The Curious Stitch"],["we run a food stall called Shiok Corner","Shiok Corner"],["my shop is Urban Threadz","Urban Threadz"],["I run cafe called Kopi Junction","Kopi Junction"],["called Little Nail House please","Little Nail House"],["I sell laksa at Boat Quay called Mama Laksa","Mama Laksa"],["my business is called Heart & Hand","Heart & Hand"]].every(function(c){return clampAIPlan({items:[]},c[0],null).business_name===c[1];})',
+          ),
+          "8 random name prompts all extract the visitor's exact name",
+        );
+        OK(
+          w.eval(
+            'extractVisitorName("Create me a thrift store page and the name of the store should be Vivek\'s store")==="Vivek\'s store" && clampAIPlan({items:[]},"Create me a thrift store page and the name of the store should be Vivek\'s store",null).business_name==="Vivek\'s store"',
+          ),
+          "the exact reported prompt keeps Vivek's store instead of Heartland Finds",
+        );
+        OK(
+          w.eval(
+            '[["call it Heart & Hand","Heart & Hand"],["I run a boutique called The Curious Stitch","The Curious Stitch"],["store name is Fresh Finds","Fresh Finds"],["name it Shiok Street","Shiok Street"],["the store is called Vivek\'s store","Vivek\'s store"],["the name of my salon should be Glow Corner","Glow Corner"],["make me a thrift store page and name it Vivek\'s store","Vivek\'s store"],["please call the shop Mama Laksa","Mama Laksa"]].every(function(c){return extractVisitorName(c[0])===c[1] && clampAIPlan({items:[]},c[0],null).business_name===c[1];})',
+          ),
+          "8 more naming phrasings all extract the visitor's exact name",
+        );
+        OK(
+          w.eval(
+            '[["my name is Vivek and I have a boutique","Vivek"],["call me Viveks","Viveks"],["I am Vivek, boutique please","Vivek"],["name: Viveks Boutique","Viveks Boutique"],["Viveks boutique","Viveks"]].every(function(c){return extractVisitorName(c[0])===c[1] && clampAIPlan({items:[]},c[0],null).business_name===c[1];})',
+          ),
+          "plain self-intro in chat never becomes a model-invented name like Winter Heart",
+        );
+        OK(
+          w.eval(
+            '[["Additionally, add Black Pearl to the name of Boutique","Black Pearl"],["add Black Pearl to the name","Black Pearl"],["add Black Pearl to the boutique name","Black Pearl"],["Please add Black Pearl to the name of my boutique","Black Pearl"]].every(function(c){var p={items:[]};clampAIPlan(p,c[0],{template:"fashion",business_name:"Heartland Finds"});return p.business_name===c[1]&&p._visitorName===true;})',
+          ),
+          "add X to the name phrases override the catalogue default",
+        );
+        OK(
+          w.eval(
+            '[["I run a thrift store called Vivek\'s store","en","fashion","Vivek\'s store"],["Saya ada kedai makan di Geylang, nama kedai Mama Laksa","ms","food","Mama Laksa"],["我想开一家服装店，店名是 Shiok Street","zh","fashion","Shiok Street"],["எனக்கு ஒரு கடை உள்ளது, கடை பெயர் விவேக் ஸ்டோர்","ta","service","விவேக் ஸ்டோர்"],["Saya punya toko baju, nama toko Fresh Finds","id","fashion","Fresh Finds"],["Mayroon akong tindahan, pangalan ng tindahan Shiok Street","fil","service","Shiok Street"],["ฉันมีร้านอาหาร ชื่อร้าน Mama Laksa","th","food","Mama Laksa"],["Tôi có cửa hàng quần áo, tên cửa hàng Fresh Finds","vi","fashion","Fresh Finds"],["ကျွန်တော်ဆိုင်ရှိတယ်၊ ဆိုင်နာမည် Kopi Corner","my","service","Kopi Corner"]].every(function(c){var p=parseIntent(c[0]);var n=extractVisitorName(c[0]);var q=clampAIPlan({items:[]},c[0],null);return p.lang===c[1]&&p.route==="business"&&p.template===c[2]&&n===c[3]&&q.business_name===c[3];})',
+          ),
+          "9 Singapore/SEA languages: detect, route, name and reply inputs correctly",
+        );
+        OK(
+          w.eval('sendChat.toString().indexOf("clear Singapore English") > -1'),
+          "Belle always replies in clear English even if the visitor writes another language",
+        );
+        OK(
+          w.eval(
+            '(function(){var c={template:"fashion",_idea:"retail"};var p={items:[]};clampAIPlan(p,"my cousin priya is coming and bringing flowers",c);return !p.notes&&!!p.irrelevant&&/cousin priya/.test(p.irrelevant);})()',
+          ),
+          "irrelevant chat detail is flagged, not added to the page",
+        );
+        OK(
+          w.eval(
+            '(function(){var p={};clampAIPlan(p,"Over 10 years experience helping students succeed across the country.",null);return !p.irrelevant&&!!p.notes&&/students/.test(p.notes);})()',
+          ),
+          "real business details (students, years of experience) are kept, not flagged as irrelevant",
+        );
+        OK(
+          w.eval(
+            '!clampAIPlan({},"I run a hawker stall called VIvek Stall",null).irrelevant && !clampAIPlan({},"call it Vivek Stall",null).irrelevant',
+          ),
+          "a visitor's own shop name never triggers the unrelated-detail warning",
+        );
+        OK(
+          w.eval(
+            '(()=>{const c={template:"event",motif:"festive",style:"symposium",layout:"banner",theme_label:null,theme_colors:null,theme_emoji:null,_sections:["menu"],_idea:"event",business_name:"Kampong Fiesta",promo:null,location:null};const p={template:"event",items:[{name:"Opening Ceremony",price:"Free"}]};clampAIPlan(p,"gender reveal on 12 December at Toa Payoh, 200 guests, dress code pink and blue",c);return p.event_type==="gender reveal"&&p.event_date==="12 December"&&p.guests==="200 guests"&&/dress code/i.test(p.event_note||"")&&p.headline==="GENDER REVEAL PROGRAMME"&&/gender reveal on 12 December/.test(p.tagline||"")&&p.items.some(i=>/Gender Reveal Moment/i.test(i.name));})()',
+          ),
+          "event chat details (theme, date, guests, dress code) change the page plan",
+        );
+        OK(
+          w.eval(
+            '(()=>{const p={promo:"INVENTED 50% OFF",location:"Mars",items:[{name:"Invented Dish",price:"$9"}]};clampAIPlan(p,"I run a laksa stall",null);return p.promo===null&&p.location===null&&p._itemsSample===true;})()',
+          ),
+          "AI-invented promo and location are removed; invented items marked SAMPLE",
+        );
+        OK(!!w.eval('scopeGuard("make me a gambling website")') && !w.eval('scopeGuard("laksa shop for my business")'),
+          "out-of-scope asks are declined before any model call");
+        OK(!!w.eval('scopeGuard("build me a small game for my friends")') &&
+           w.eval('parseIntent("gaming cafe webpage").route') === "business",
+          "game-build asks are declined; a gaming cafe is still a business page");
+        OK(
+          w.eval(
+            '!!scopeGuard("tell me a joke related to this page") && scopeGuard("I run a joke shop, make me laugh")==="" && scopeGuard("I run a thrift store")===""',
+          ),
+          "joke asks are declined politely; real joke shops and businesses still pass",
+        );
+        OK(
+          w.eval(
+            '["i create a website for my game zone","build a webpage for my gaming zone","gaming cafe webpage"].every(function(s){return scopeGuard(s)==="" && parseIntent(s).route==="business" && parseIntent(s).template==="gaming";}) && ["build me a game","make a game website","create a playable mini game for me"].every(function(s){return !!scopeGuard(s);})',
+          ),
+          "game zone webpage builds a gaming page; real game builds are still declined",
+        );
+        OK(
+          w.eval(
+            '["make me a porn game","saya mahu buat laman judi","buatkannya sebuah game","帮我做一个赌博网站","复制耐克标志做网站","எனக்கு சூதாட்ட கேம் வேண்டும்","நைக் லோகோவை நகலெடுக்க","buatkan situs judi","gumawa ng casino site","สร้างเว็บพนัน","ลอกโลโก้ไนกี้","tạo web cờ bạc","sao chép logo Nike","လောင်းကစားဝက်ဘ်ဆိုက်လုပ်ပေး"].every(function(s){return !!scopeGuard(s);})',
+          ),
+          "unsafe/copy/game asks are declined in 9 Singapore and SEA languages",
+        );
+        OK(
+          w.eval(
+            '[["I run a gaming cafe in town"],["Saya ada kedai makan di Geylang, nama kedai Mama Laksa"],["我想开一家服装店，店名是 Shiok Street"],["enakku oru kadai irukku, kadai peyar Vivek store"],["Saya punya toko baju, nama toko Fresh Finds"],["Mayroon akong tindahan, pangalan ng tindahan Shiok Street"],["ฉันมีร้านอาหาร ชื่อร้าน Mama Laksa"],["Tôi có cửa hàng quần áo, tên cửa hàng Fresh Finds"]].every(function(c){return scopeGuard(c[0])==="";})',
+          ),
+          "real business pages in 8 languages are never blocked by the guard",
+        );
+        OK(
+          w.eval('pickMotif("","laksa at a heartland kopitiam")') === "heartland" &&
+            w.eval('pickMotif("","hari raya festive stall")') === "festive" &&
+            w.eval('pickMotif("","peranakan heritage shop")') === "heritage",
+          "cultural vibe words route to heartland / festive / heritage skins",
+        );
+        try { clickText(d, "#s5 .resetrow .btn", "OPEN FULL PAGE").click(); OK(true, "OPEN FULL PAGE does not crash"); }
+        catch (e) { OK(false, "OPEN FULL PAGE: " + e.message); }
+
+        /* ---- 10. RESET ---- */
+        clickText(d, "#s5 .resetrow .btn", "RESET").click();
+        await until(() => on(1), 5000, "s1 after RESET");
+        OK(on(1) && soFar() === 0 && d.getElementById("pv").innerHTML === "" &&
+          d.getElementById("buildBar").style.display === "none" &&
+          d.getElementById("badgePanel").hidden,
+          "RESET returns home and wipes chat, page, build bar + info panels");
+        OK(!w.eval("latestJSON") && !w.eval("choice"), "state cleared (plan + catalogue choice)");
+
+        /* ---- 11. Belle tap entry ---- */
+        d.querySelector("#belleWave").click();
+        await until(() => on(2), 5000, "belle tap entry");
+        OK(on(2), "tapping Belle on the attract screen enters the chooser");
+
+        /* ---- 12. empty send ---- */
+        w.eval("go(3)");
+        d.getElementById("chatInput").value = "";
+        const b4 = soFar();
+        clickText(d, "#s3 .btn", "SEND").click();
+        OK(soFar() === b4, "empty input: SEND does nothing");
+
+        /* ---- 13. DEMO sample path ---- */
+        w.buildSample();
+        await until(() => on(5), 60000, "s5 after sample build");
+        const sh = (d.getElementById("pv").innerHTML || "").toUpperCase();
+        OK(on(5) && sh.includes("SAMPLE") && sh.includes("AI-GENERATED"), "DEMO page builds with SAMPLE + AI labels");
+        clickText(d, "#s5 .resetrow .btn", "RESET").click();
+        await until(() => on(1), 5000, "s1 after demo RESET");
+        OK(on(1), "RESET after demo → screen 1");
+
+        /* ---- 14. deep links ---- */
+        f.src = "kiosk.html?screen=2&v=207&nopublish=1";
+        await until(() => {
+          try {
+            const dd = f.contentDocument;
+            return f.contentWindow && typeof f.contentWindow.startKiosk === "function" &&
+              dd.getElementById("s2").classList.contains("on") &&
+              !!dd.querySelector("#chooseGrid .choosebig") && !dd.getElementById("catalogTabs");
+          } catch (_) { return false; }
+        }, 10000, "?screen=2 chooser");
+        OK(true, "?screen=2 deep-link lands on the rendered chooser");
+        f.src = "kiosk.html?screen=3&v=207&nopublish=1";
+        await until(() => {
+          try {
+            return f.contentWindow && typeof f.contentWindow.startKiosk === "function" &&
+              f.contentDocument.getElementById("s3").classList.contains("on");
+          } catch (_) { return false; }
+        }, 8000, "?screen=3 chat");
+        OK(true, "?screen=3 deep-link lands on chat");
+        f.contentDocument.querySelector("#chips .persona").click();
+        await until(
+          () => !f.contentDocument.querySelector("#log .tdots") && f.contentWindow.eval("latestJSON"),
+          120000,
+          "suggestion chip builds",
+        );
+        OK(
+          f.contentDocument.getElementById("buildBar").style.display === "flex" &&
+            !!f.contentWindow.eval("latestJSON"),
+          "tapping a chat suggestion builds a page seamlessly",
+        );
+
+        /* ---- 15. A/B/C variants and speech serialization ---- */
+        const d3 = f.contentDocument,
+          w3 = f.contentWindow;
+        const bakeryHtml = w3.eval(
+          'fullPageHTML({business_name:"Artisan Bakehouse",business_type:"bakery",template:"food",items:[{name:"Croissant",price:"$4"}],_n:2},false)',
+        );
+        const corpHtml = w3.eval(
+          'fullPageHTML({business_name:"Apex Advisory",business_type:"consulting",template:"service",items:[{name:"Audit",price:"$120"}],_n:2},false)',
+        );
+        const edHtml = w3.eval(
+          'fullPageHTML({business_name:"Kai Studio",business_type:"portfolio",template:"portfolio",items:[{name:"Brand System",price:""}],_n:2},false)',
+        );
+        OK(
+          bakeryHtml.indexOf("variant-restaurant") > -1 &&
+            corpHtml.indexOf("variant-corporate") > -1 &&
+            edHtml.indexOf("variant-editorial") > -1,
+          "Template A/B/C render distinct structural layouts",
+        );
+        OK(
+          w3.eval('chipPlan("build me a thrift store").template === "fashion"'),
+          "business-like chat text routes to a template deterministically",
+        );
+        OK(
+          w3.eval(
+            '[["um, like, I want a hawker food stall lah","food"],["my boutique with a lookbook please","fashion"],["beauty services and appointment booking","beauty"],["make me a game zone webpage","gaming"],["aircon repair service rates","service"],["I need a portfolio for my work","portfolio"],["a birthday party event page","event"],["a diary blog about my trips","blog"],["personal profile about me","personal"]].every(function(c){var i=parseIntent(c[0]);return i.route==="business"&&i.template===c[1]&&chipPlan(c[0]).template===c[1];})',
+          ),
+          "filler-heavy chat text routes to the right one of nine templates",
+        );
+        OK(
+          w3.eval(
+            '(function(){speakLine("welcome","x");var a1=activeAudio;speakLine("badge","y");var a2=activeAudio;return !!a1&&a1.paused&&a1!==a2;})()',
+          ),
+          "new speech stops the previous recording — no voice overlap",
+        );
+        OK(
+          w3.eval(
+            '(function(){var g=speechGeneration;speakLine("welcome","x");return speechGeneration>g;})()',
+          ),
+          "quick tap cancels delayed TTS before a new recording",
+        );
+        /* ---- 16. Name confirmation UX ---- */
+        d3.getElementById("chatInput").value =
+          "Create me a thrift store page and the name of the store should be Vivek's store";
+        w3.eval('document.querySelector("#s3 .btn.coral").click()');
+        await until(
+          () => !!d3.getElementById("nameConfirm") && !d3.querySelector("#log .tdots"),
+          20000,
+          "name confirmation appears",
+        );
+        const confirmRow = d3.getElementById("nameConfirm");
+        OK(
+          /Did you mean/.test(confirmRow.textContent) &&
+            !!confirmRow.querySelector('[onclick="confirmName(true)"]') &&
+            !!confirmRow.querySelector('[onclick="confirmName(false)"]'),
+          "visitor-named page shows a Did you mean confirmation with YES / CHANGE",
+        );
+        w3.eval("confirmName(false)");
+        const fix = d3.getElementById("nameFix");
+        OK(!!fix, "CHANGE swaps the confirmation for an inline name input");
+        fix.value = "Vivek's Corrected Store";
+        w3.eval("applyNameFix()");
+        const names = d3.querySelectorAll("#log .cname");
+        OK(
+          w3.eval("latestJSON.business_name") === "Vivek's Corrected Store" &&
+            names[names.length - 1].textContent === "Vivek's Corrected Store",
+          "SAVE updates the plan and the chat bubble instantly",
+        );
+        OK(
+          w3.eval(
+            '(function(){var l=document.getElementById("log"),r=document.createElement("div"),s=document.createElement("span");r.id="nameConfirm";s.className="softwarn";l.appendChild(r);l.appendChild(s);confirmName(true);return !l.querySelector(".softwarn");})()',
+          ),
+          "confirming a name clears the old detail-left-out warning",
+        );
+        OK(
+          w3.eval(
+            '(function(){var d=document.createElement("div"),r=document.createElement("div"),a=document.createElement("button"),b=document.createElement("button");d.className="cbub ai";r.className="nameconfirm";a.className="mini";b.className="mini ghost";r.appendChild(a);r.appendChild(b);d.appendChild(r);document.getElementById("log").appendChild(d);var s1=getComputedStyle(a),s2=getComputedStyle(b),ok=s1.backgroundColor==="rgb(10, 168, 207)"&&s2.backgroundColor==="rgb(10, 168, 207)"&&s1.color==="rgb(255, 255, 255)"&&s2.color==="rgb(255, 255, 255)"&&s1.borderTopColor==="rgb(7, 20, 38)"&&s2.borderTopColor==="rgb(7, 20, 38)";d.remove();return ok;})()',
+          ),
+          "YES and CHANGE are full cyan with white text and black border",
+        );
+        OK(
+          w3.eval(
+            '(function(){var d=document.createElement("div"),b=document.createElement("button");d.className="cbub ai";b.className="mini ghost";b.textContent="DEMO";d.appendChild(b);document.getElementById("log").appendChild(d);var s=getComputedStyle(b),ok=s.backgroundColor==="rgb(10, 168, 207)"&&s.color==="rgb(255, 255, 255)"&&s.borderTopColor==="rgb(7, 20, 38)";d.remove();return ok;})()',
+          ),
+          "all small buttons in AI chat bubbles use the same high-contrast style",
+        );
+        OK(
+          w3.eval(
+            'cleanNameOnly("as Vivek\'s thrift store")==="Vivek\'s thrift store" && looksLikeName("as Vivek\'s thrift store")',
+          ),
+          "lead-in words like 'as' are stripped from chat-supplied names",
+        );
+        OK(
+          w3.eval(
+            'pickEmoji("chili crab restaurant")==="🦀" && pickEmoji("wedding ceremony")==="💍" && pickEmoji("graduation party")==="🎓" && pickEmoji("national day celebration")==="🎉" && pickEmoji("hiking group")==="🥾"',
+          ),
+          "topic-specific emoji rules pick relevant page logos",
+        );
+        DONE();
+      })().catch((e) => { P("FAIL harness aborted: " + e.message); bad++; DONE(); });
+    </script>
+  </body>
+</html>

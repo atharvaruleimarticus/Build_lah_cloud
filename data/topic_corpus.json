@@ -1,0 +1,3507 @@
+{
+  "generatedAt": "2026-11-28T16:32:16.307Z",
+  "source": "data/singapore_taxonomy.json",
+  "total": 500,
+  "prompts": [
+    {
+      "id": 1,
+      "category": "laksa-stall",
+      "kind": "business",
+      "template": "food",
+      "text": "Make me a Laksa Stall page in Singapore."
+    },
+    {
+      "id": 2,
+      "category": "laksa-stall",
+      "kind": "business",
+      "template": "food",
+      "text": "I run a Laksa Stall called Vivek Laksa Stall."
+    },
+    {
+      "id": 3,
+      "category": "laksa-stall",
+      "kind": "business",
+      "template": "food",
+      "text": "Create a website for my Laksa Stall lah."
+    },
+    {
+      "id": 4,
+      "category": "laksa-stall",
+      "kind": "business",
+      "template": "food",
+      "text": "Can help build Laksa Stall page leh?"
+    },
+    {
+      "id": 5,
+      "category": "laksa-stall",
+      "kind": "business",
+      "template": "food",
+      "text": "I need a Laksa Stall website, name it Vivek Laksa Stall."
+    },
+    {
+      "id": 6,
+      "category": "nasi-lemak-stall",
+      "kind": "business",
+      "template": "food",
+      "text": "Make me a Nasi Lemak Stall page in Singapore."
+    },
+    {
+      "id": 7,
+      "category": "nasi-lemak-stall",
+      "kind": "business",
+      "template": "food",
+      "text": "I run a Nasi Lemak Stall called Vivek Nasi Lemak."
+    },
+    {
+      "id": 8,
+      "category": "nasi-lemak-stall",
+      "kind": "business",
+      "template": "food",
+      "text": "Create a website for my Nasi Lemak Stall lah."
+    },
+    {
+      "id": 9,
+      "category": "nasi-lemak-stall",
+      "kind": "business",
+      "template": "food",
+      "text": "Can help build Nasi Lemak Stall page leh?"
+    },
+    {
+      "id": 10,
+      "category": "nasi-lemak-stall",
+      "kind": "business",
+      "template": "food",
+      "text": "I need a Nasi Lemak Stall website, name it Vivek Nasi Lemak."
+    },
+    {
+      "id": 11,
+      "category": "kopitiam",
+      "kind": "business",
+      "template": "food",
+      "text": "Make me a Kopitiam page in Singapore."
+    },
+    {
+      "id": 12,
+      "category": "kopitiam",
+      "kind": "business",
+      "template": "food",
+      "text": "I run a Kopitiam called Vivek Kopitiam."
+    },
+    {
+      "id": 13,
+      "category": "kopitiam",
+      "kind": "business",
+      "template": "food",
+      "text": "Create a website for my Kopitiam lah."
+    },
+    {
+      "id": 14,
+      "category": "kopitiam",
+      "kind": "business",
+      "template": "food",
+      "text": "Can help build Kopitiam page leh?"
+    },
+    {
+      "id": 15,
+      "category": "kopitiam",
+      "kind": "business",
+      "template": "food",
+      "text": "I need a Kopitiam website, name it Vivek Kopitiam."
+    },
+    {
+      "id": 16,
+      "category": "prata-shop",
+      "kind": "business",
+      "template": "food",
+      "text": "Make me a Prata Shop page in Singapore."
+    },
+    {
+      "id": 17,
+      "category": "prata-shop",
+      "kind": "business",
+      "template": "food",
+      "text": "I run a Prata Shop called Vivek Prata Shop."
+    },
+    {
+      "id": 18,
+      "category": "prata-shop",
+      "kind": "business",
+      "template": "food",
+      "text": "Create a website for my Prata Shop lah."
+    },
+    {
+      "id": 19,
+      "category": "prata-shop",
+      "kind": "business",
+      "template": "food",
+      "text": "Can help build Prata Shop page leh?"
+    },
+    {
+      "id": 20,
+      "category": "prata-shop",
+      "kind": "business",
+      "template": "food",
+      "text": "I need a Prata Shop website, name it Vivek Prata Shop."
+    },
+    {
+      "id": 21,
+      "category": "bakery",
+      "kind": "business",
+      "template": "food",
+      "text": "Make me a Bakery page in Singapore."
+    },
+    {
+      "id": 22,
+      "category": "bakery",
+      "kind": "business",
+      "template": "food",
+      "text": "I run a Bakery called Vivek Bakery."
+    },
+    {
+      "id": 23,
+      "category": "bakery",
+      "kind": "business",
+      "template": "food",
+      "text": "Create a website for my Bakery lah."
+    },
+    {
+      "id": 24,
+      "category": "bakery",
+      "kind": "business",
+      "template": "food",
+      "text": "Can help build Bakery page leh?"
+    },
+    {
+      "id": 25,
+      "category": "bakery",
+      "kind": "business",
+      "template": "food",
+      "text": "I need a Bakery website, name it Vivek Bakery."
+    },
+    {
+      "id": 26,
+      "category": "cake-shop",
+      "kind": "business",
+      "template": "food",
+      "text": "Make me a Cake Shop page in Singapore."
+    },
+    {
+      "id": 27,
+      "category": "cake-shop",
+      "kind": "business",
+      "template": "food",
+      "text": "I run a Cake Shop called Vivek Cake Shop."
+    },
+    {
+      "id": 28,
+      "category": "cake-shop",
+      "kind": "business",
+      "template": "food",
+      "text": "Create a website for my Cake Shop lah."
+    },
+    {
+      "id": 29,
+      "category": "cake-shop",
+      "kind": "business",
+      "template": "food",
+      "text": "Can help build Cake Shop page leh?"
+    },
+    {
+      "id": 30,
+      "category": "cake-shop",
+      "kind": "business",
+      "template": "food",
+      "text": "I need a Cake Shop website, name it Vivek Cake Shop."
+    },
+    {
+      "id": 31,
+      "category": "hawker-stall",
+      "kind": "business",
+      "template": "food",
+      "text": "Make me a Hawker Stall page in Singapore."
+    },
+    {
+      "id": 32,
+      "category": "hawker-stall",
+      "kind": "business",
+      "template": "food",
+      "text": "I run a Hawker Stall called Vivek Hawker Stall."
+    },
+    {
+      "id": 33,
+      "category": "hawker-stall",
+      "kind": "business",
+      "template": "food",
+      "text": "Create a website for my Hawker Stall lah."
+    },
+    {
+      "id": 34,
+      "category": "hawker-stall",
+      "kind": "business",
+      "template": "food",
+      "text": "Can help build Hawker Stall page leh?"
+    },
+    {
+      "id": 35,
+      "category": "hawker-stall",
+      "kind": "business",
+      "template": "food",
+      "text": "I need a Hawker Stall website, name it Vivek Hawker Stall."
+    },
+    {
+      "id": 36,
+      "category": "food-court-stall",
+      "kind": "business",
+      "template": "food",
+      "text": "Make me a Food Court Stall page in Singapore."
+    },
+    {
+      "id": 37,
+      "category": "food-court-stall",
+      "kind": "business",
+      "template": "food",
+      "text": "I run a Food Court Stall called Vivek Food Court."
+    },
+    {
+      "id": 38,
+      "category": "food-court-stall",
+      "kind": "business",
+      "template": "food",
+      "text": "Create a website for my Food Court Stall lah."
+    },
+    {
+      "id": 39,
+      "category": "food-court-stall",
+      "kind": "business",
+      "template": "food",
+      "text": "Can help build Food Court Stall page leh?"
+    },
+    {
+      "id": 40,
+      "category": "food-court-stall",
+      "kind": "business",
+      "template": "food",
+      "text": "I need a Food Court Stall website, name it Vivek Food Court."
+    },
+    {
+      "id": 41,
+      "category": "bubble-tea-shop",
+      "kind": "business",
+      "template": "food",
+      "text": "Make me a Bubble Tea Shop page in Singapore."
+    },
+    {
+      "id": 42,
+      "category": "bubble-tea-shop",
+      "kind": "business",
+      "template": "food",
+      "text": "I run a Bubble Tea Shop called Vivek Bubble Tea."
+    },
+    {
+      "id": 43,
+      "category": "bubble-tea-shop",
+      "kind": "business",
+      "template": "food",
+      "text": "Create a website for my Bubble Tea Shop lah."
+    },
+    {
+      "id": 44,
+      "category": "bubble-tea-shop",
+      "kind": "business",
+      "template": "food",
+      "text": "Can help build Bubble Tea Shop page leh?"
+    },
+    {
+      "id": 45,
+      "category": "bubble-tea-shop",
+      "kind": "business",
+      "template": "food",
+      "text": "I need a Bubble Tea Shop website, name it Vivek Bubble Tea."
+    },
+    {
+      "id": 46,
+      "category": "catering",
+      "kind": "business",
+      "template": "food",
+      "text": "Make me a Catering Service page in Singapore."
+    },
+    {
+      "id": 47,
+      "category": "catering",
+      "kind": "business",
+      "template": "food",
+      "text": "I run a Catering Service called Vivek Catering Service."
+    },
+    {
+      "id": 48,
+      "category": "catering",
+      "kind": "business",
+      "template": "food",
+      "text": "Create a website for my Catering Service lah."
+    },
+    {
+      "id": 49,
+      "category": "catering",
+      "kind": "business",
+      "template": "food",
+      "text": "Can help build Catering Service page leh?"
+    },
+    {
+      "id": 50,
+      "category": "catering",
+      "kind": "business",
+      "template": "food",
+      "text": "I need a Catering Service website, name it Vivek Catering Service."
+    },
+    {
+      "id": 51,
+      "category": "roast-meat-stall",
+      "kind": "business",
+      "template": "food",
+      "text": "Make me a Roast Meat Stall page in Singapore."
+    },
+    {
+      "id": 52,
+      "category": "roast-meat-stall",
+      "kind": "business",
+      "template": "food",
+      "text": "I run a Roast Meat Stall called Vivek Roast Meat."
+    },
+    {
+      "id": 53,
+      "category": "roast-meat-stall",
+      "kind": "business",
+      "template": "food",
+      "text": "Create a website for my Roast Meat Stall lah."
+    },
+    {
+      "id": 54,
+      "category": "roast-meat-stall",
+      "kind": "business",
+      "template": "food",
+      "text": "Can help build Roast Meat Stall page leh?"
+    },
+    {
+      "id": 55,
+      "category": "roast-meat-stall",
+      "kind": "business",
+      "template": "food",
+      "text": "I need a Roast Meat Stall website, name it Vivek Roast Meat."
+    },
+    {
+      "id": 56,
+      "category": "durian-stall",
+      "kind": "business",
+      "template": "food",
+      "text": "Make me a Durian Stall page in Singapore."
+    },
+    {
+      "id": 57,
+      "category": "durian-stall",
+      "kind": "business",
+      "template": "food",
+      "text": "I run a Durian Stall called Vivek Durian Stall."
+    },
+    {
+      "id": 58,
+      "category": "durian-stall",
+      "kind": "business",
+      "template": "food",
+      "text": "Create a website for my Durian Stall lah."
+    },
+    {
+      "id": 59,
+      "category": "durian-stall",
+      "kind": "business",
+      "template": "food",
+      "text": "Can help build Durian Stall page leh?"
+    },
+    {
+      "id": 60,
+      "category": "durian-stall",
+      "kind": "business",
+      "template": "food",
+      "text": "I need a Durian Stall website, name it Vivek Durian Stall."
+    },
+    {
+      "id": 61,
+      "category": "noodle-shop",
+      "kind": "business",
+      "template": "food",
+      "text": "Make me a Noodle Shop page in Singapore."
+    },
+    {
+      "id": 62,
+      "category": "noodle-shop",
+      "kind": "business",
+      "template": "food",
+      "text": "I run a Noodle Shop called Vivek Noodle Shop."
+    },
+    {
+      "id": 63,
+      "category": "noodle-shop",
+      "kind": "business",
+      "template": "food",
+      "text": "Create a website for my Noodle Shop lah."
+    },
+    {
+      "id": 64,
+      "category": "noodle-shop",
+      "kind": "business",
+      "template": "food",
+      "text": "Can help build Noodle Shop page leh?"
+    },
+    {
+      "id": 65,
+      "category": "noodle-shop",
+      "kind": "business",
+      "template": "food",
+      "text": "I need a Noodle Shop website, name it Vivek Noodle Shop."
+    },
+    {
+      "id": 66,
+      "category": "hawker-delivery",
+      "kind": "business",
+      "template": "food",
+      "text": "Make me a Hawker Delivery page in Singapore."
+    },
+    {
+      "id": 67,
+      "category": "hawker-delivery",
+      "kind": "business",
+      "template": "food",
+      "text": "I run a Hawker Delivery called Vivek Hawker Delivery."
+    },
+    {
+      "id": 68,
+      "category": "hawker-delivery",
+      "kind": "business",
+      "template": "food",
+      "text": "Create a website for my Hawker Delivery lah."
+    },
+    {
+      "id": 69,
+      "category": "hawker-delivery",
+      "kind": "business",
+      "template": "food",
+      "text": "Can help build Hawker Delivery page leh?"
+    },
+    {
+      "id": 70,
+      "category": "hawker-delivery",
+      "kind": "business",
+      "template": "food",
+      "text": "I need a Hawker Delivery website, name it Vivek Hawker Delivery."
+    },
+    {
+      "id": 71,
+      "category": "thrift-store",
+      "kind": "business",
+      "template": "fashion",
+      "text": "Make me a Thrift Store page in Singapore."
+    },
+    {
+      "id": 72,
+      "category": "thrift-store",
+      "kind": "business",
+      "template": "fashion",
+      "text": "I run a Thrift Store called Vivek Thrift Store."
+    },
+    {
+      "id": 73,
+      "category": "thrift-store",
+      "kind": "business",
+      "template": "fashion",
+      "text": "Create a website for my Thrift Store lah."
+    },
+    {
+      "id": 74,
+      "category": "thrift-store",
+      "kind": "business",
+      "template": "fashion",
+      "text": "Can help build Thrift Store page leh?"
+    },
+    {
+      "id": 75,
+      "category": "thrift-store",
+      "kind": "business",
+      "template": "fashion",
+      "text": "I need a Thrift Store website, name it Vivek Thrift Store."
+    },
+    {
+      "id": 76,
+      "category": "boutique",
+      "kind": "business",
+      "template": "fashion",
+      "text": "Make me a Boutique page in Singapore."
+    },
+    {
+      "id": 77,
+      "category": "boutique",
+      "kind": "business",
+      "template": "fashion",
+      "text": "I run a Boutique called Vivek Boutique."
+    },
+    {
+      "id": 78,
+      "category": "boutique",
+      "kind": "business",
+      "template": "fashion",
+      "text": "Create a website for my Boutique lah."
+    },
+    {
+      "id": 79,
+      "category": "boutique",
+      "kind": "business",
+      "template": "fashion",
+      "text": "Can help build Boutique page leh?"
+    },
+    {
+      "id": 80,
+      "category": "boutique",
+      "kind": "business",
+      "template": "fashion",
+      "text": "I need a Boutique website, name it Vivek Boutique."
+    },
+    {
+      "id": 81,
+      "category": "tailor",
+      "kind": "business",
+      "template": "fashion",
+      "text": "Make me a Tailor Shop page in Singapore."
+    },
+    {
+      "id": 82,
+      "category": "tailor",
+      "kind": "business",
+      "template": "fashion",
+      "text": "I run a Tailor Shop called Vivek Tailor Shop."
+    },
+    {
+      "id": 83,
+      "category": "tailor",
+      "kind": "business",
+      "template": "fashion",
+      "text": "Create a website for my Tailor Shop lah."
+    },
+    {
+      "id": 84,
+      "category": "tailor",
+      "kind": "business",
+      "template": "fashion",
+      "text": "Can help build Tailor Shop page leh?"
+    },
+    {
+      "id": 85,
+      "category": "tailor",
+      "kind": "business",
+      "template": "fashion",
+      "text": "I need a Tailor Shop website, name it Vivek Tailor Shop."
+    },
+    {
+      "id": 86,
+      "category": "shoe-shop",
+      "kind": "business",
+      "template": "fashion",
+      "text": "Make me a Shoe Shop page in Singapore."
+    },
+    {
+      "id": 87,
+      "category": "shoe-shop",
+      "kind": "business",
+      "template": "fashion",
+      "text": "I run a Shoe Shop called Vivek Shoe Shop."
+    },
+    {
+      "id": 88,
+      "category": "shoe-shop",
+      "kind": "business",
+      "template": "fashion",
+      "text": "Create a website for my Shoe Shop lah."
+    },
+    {
+      "id": 89,
+      "category": "shoe-shop",
+      "kind": "business",
+      "template": "fashion",
+      "text": "Can help build Shoe Shop page leh?"
+    },
+    {
+      "id": 90,
+      "category": "shoe-shop",
+      "kind": "business",
+      "template": "fashion",
+      "text": "I need a Shoe Shop website, name it Vivek Shoe Shop."
+    },
+    {
+      "id": 91,
+      "category": "accessory-shop",
+      "kind": "business",
+      "template": "fashion",
+      "text": "Make me a Accessory Shop page in Singapore."
+    },
+    {
+      "id": 92,
+      "category": "accessory-shop",
+      "kind": "business",
+      "template": "fashion",
+      "text": "I run a Accessory Shop called Vivek Accessory Shop."
+    },
+    {
+      "id": 93,
+      "category": "accessory-shop",
+      "kind": "business",
+      "template": "fashion",
+      "text": "Create a website for my Accessory Shop lah."
+    },
+    {
+      "id": 94,
+      "category": "accessory-shop",
+      "kind": "business",
+      "template": "fashion",
+      "text": "Can help build Accessory Shop page leh?"
+    },
+    {
+      "id": 95,
+      "category": "accessory-shop",
+      "kind": "business",
+      "template": "fashion",
+      "text": "I need a Accessory Shop website, name it Vivek Accessory Shop."
+    },
+    {
+      "id": 96,
+      "category": "vintage-clothing",
+      "kind": "business",
+      "template": "fashion",
+      "text": "Make me a Vintage Clothing page in Singapore."
+    },
+    {
+      "id": 97,
+      "category": "vintage-clothing",
+      "kind": "business",
+      "template": "fashion",
+      "text": "I run a Vintage Clothing called Vivek Vintage Clothing."
+    },
+    {
+      "id": 98,
+      "category": "vintage-clothing",
+      "kind": "business",
+      "template": "fashion",
+      "text": "Create a website for my Vintage Clothing lah."
+    },
+    {
+      "id": 99,
+      "category": "vintage-clothing",
+      "kind": "business",
+      "template": "fashion",
+      "text": "Can help build Vintage Clothing page leh?"
+    },
+    {
+      "id": 100,
+      "category": "vintage-clothing",
+      "kind": "business",
+      "template": "fashion",
+      "text": "I need a Vintage Clothing website, name it Vivek Vintage Clothing."
+    },
+    {
+      "id": 101,
+      "category": "kids-clothing",
+      "kind": "business",
+      "template": "fashion",
+      "text": "Make me a Kids Clothing page in Singapore."
+    },
+    {
+      "id": 102,
+      "category": "kids-clothing",
+      "kind": "business",
+      "template": "fashion",
+      "text": "I run a Kids Clothing called Vivek Kids Clothing."
+    },
+    {
+      "id": 103,
+      "category": "kids-clothing",
+      "kind": "business",
+      "template": "fashion",
+      "text": "Create a website for my Kids Clothing lah."
+    },
+    {
+      "id": 104,
+      "category": "kids-clothing",
+      "kind": "business",
+      "template": "fashion",
+      "text": "Can help build Kids Clothing page leh?"
+    },
+    {
+      "id": 105,
+      "category": "kids-clothing",
+      "kind": "business",
+      "template": "fashion",
+      "text": "I need a Kids Clothing website, name it Vivek Kids Clothing."
+    },
+    {
+      "id": 106,
+      "category": "textile-shop",
+      "kind": "business",
+      "template": "fashion",
+      "text": "Make me a Textile Shop page in Singapore."
+    },
+    {
+      "id": 107,
+      "category": "textile-shop",
+      "kind": "business",
+      "template": "fashion",
+      "text": "I run a Textile Shop called Vivek Textile Shop."
+    },
+    {
+      "id": 108,
+      "category": "textile-shop",
+      "kind": "business",
+      "template": "fashion",
+      "text": "Create a website for my Textile Shop lah."
+    },
+    {
+      "id": 109,
+      "category": "textile-shop",
+      "kind": "business",
+      "template": "fashion",
+      "text": "Can help build Textile Shop page leh?"
+    },
+    {
+      "id": 110,
+      "category": "textile-shop",
+      "kind": "business",
+      "template": "fashion",
+      "text": "I need a Textile Shop website, name it Vivek Textile Shop."
+    },
+    {
+      "id": 111,
+      "category": "bag-shop",
+      "kind": "business",
+      "template": "fashion",
+      "text": "Make me a Bag Shop page in Singapore."
+    },
+    {
+      "id": 112,
+      "category": "bag-shop",
+      "kind": "business",
+      "template": "fashion",
+      "text": "I run a Bag Shop called Vivek Bag Shop."
+    },
+    {
+      "id": 113,
+      "category": "bag-shop",
+      "kind": "business",
+      "template": "fashion",
+      "text": "Create a website for my Bag Shop lah."
+    },
+    {
+      "id": 114,
+      "category": "bag-shop",
+      "kind": "business",
+      "template": "fashion",
+      "text": "Can help build Bag Shop page leh?"
+    },
+    {
+      "id": 115,
+      "category": "bag-shop",
+      "kind": "business",
+      "template": "fashion",
+      "text": "I need a Bag Shop website, name it Vivek Bag Shop."
+    },
+    {
+      "id": 116,
+      "category": "nail-salon",
+      "kind": "business",
+      "template": "beauty",
+      "text": "Make me a Nail Salon page in Singapore."
+    },
+    {
+      "id": 117,
+      "category": "nail-salon",
+      "kind": "business",
+      "template": "beauty",
+      "text": "I run a Nail Salon called Vivek Nail Salon."
+    },
+    {
+      "id": 118,
+      "category": "nail-salon",
+      "kind": "business",
+      "template": "beauty",
+      "text": "Create a website for my Nail Salon lah."
+    },
+    {
+      "id": 119,
+      "category": "nail-salon",
+      "kind": "business",
+      "template": "beauty",
+      "text": "Can help build Nail Salon page leh?"
+    },
+    {
+      "id": 120,
+      "category": "nail-salon",
+      "kind": "business",
+      "template": "beauty",
+      "text": "I need a Nail Salon website, name it Vivek Nail Salon."
+    },
+    {
+      "id": 121,
+      "category": "hair-salon",
+      "kind": "business",
+      "template": "beauty",
+      "text": "Make me a Hair Salon page in Singapore."
+    },
+    {
+      "id": 122,
+      "category": "hair-salon",
+      "kind": "business",
+      "template": "beauty",
+      "text": "I run a Hair Salon called Vivek Hair Salon."
+    },
+    {
+      "id": 123,
+      "category": "hair-salon",
+      "kind": "business",
+      "template": "beauty",
+      "text": "Create a website for my Hair Salon lah."
+    },
+    {
+      "id": 124,
+      "category": "hair-salon",
+      "kind": "business",
+      "template": "beauty",
+      "text": "Can help build Hair Salon page leh?"
+    },
+    {
+      "id": 125,
+      "category": "hair-salon",
+      "kind": "business",
+      "template": "beauty",
+      "text": "I need a Hair Salon website, name it Vivek Hair Salon."
+    },
+    {
+      "id": 126,
+      "category": "spa",
+      "kind": "business",
+      "template": "beauty",
+      "text": "Make me a Spa page in Singapore."
+    },
+    {
+      "id": 127,
+      "category": "spa",
+      "kind": "business",
+      "template": "beauty",
+      "text": "I run a Spa called Vivek Spa."
+    },
+    {
+      "id": 128,
+      "category": "spa",
+      "kind": "business",
+      "template": "beauty",
+      "text": "Create a website for my Spa lah."
+    },
+    {
+      "id": 129,
+      "category": "spa",
+      "kind": "business",
+      "template": "beauty",
+      "text": "Can help build Spa page leh?"
+    },
+    {
+      "id": 130,
+      "category": "spa",
+      "kind": "business",
+      "template": "beauty",
+      "text": "I need a Spa website, name it Vivek Spa."
+    },
+    {
+      "id": 131,
+      "category": "massage",
+      "kind": "business",
+      "template": "beauty",
+      "text": "Make me a Massage Service page in Singapore."
+    },
+    {
+      "id": 132,
+      "category": "massage",
+      "kind": "business",
+      "template": "beauty",
+      "text": "I run a Massage Service called Vivek Massage Service."
+    },
+    {
+      "id": 133,
+      "category": "massage",
+      "kind": "business",
+      "template": "beauty",
+      "text": "Create a website for my Massage Service lah."
+    },
+    {
+      "id": 134,
+      "category": "massage",
+      "kind": "business",
+      "template": "beauty",
+      "text": "Can help build Massage Service page leh?"
+    },
+    {
+      "id": 135,
+      "category": "massage",
+      "kind": "business",
+      "template": "beauty",
+      "text": "I need a Massage Service website, name it Vivek Massage Service."
+    },
+    {
+      "id": 136,
+      "category": "barber",
+      "kind": "business",
+      "template": "beauty",
+      "text": "Make me a Barber Shop page in Singapore."
+    },
+    {
+      "id": 137,
+      "category": "barber",
+      "kind": "business",
+      "template": "beauty",
+      "text": "I run a Barber Shop called Vivek Barber Shop."
+    },
+    {
+      "id": 138,
+      "category": "barber",
+      "kind": "business",
+      "template": "beauty",
+      "text": "Create a website for my Barber Shop lah."
+    },
+    {
+      "id": 139,
+      "category": "barber",
+      "kind": "business",
+      "template": "beauty",
+      "text": "Can help build Barber Shop page leh?"
+    },
+    {
+      "id": 140,
+      "category": "barber",
+      "kind": "business",
+      "template": "beauty",
+      "text": "I need a Barber Shop website, name it Vivek Barber Shop."
+    },
+    {
+      "id": 141,
+      "category": "makeup-studio",
+      "kind": "business",
+      "template": "beauty",
+      "text": "Make me a Makeup Studio page in Singapore."
+    },
+    {
+      "id": 142,
+      "category": "makeup-studio",
+      "kind": "business",
+      "template": "beauty",
+      "text": "I run a Makeup Studio called Vivek Makeup Studio."
+    },
+    {
+      "id": 143,
+      "category": "makeup-studio",
+      "kind": "business",
+      "template": "beauty",
+      "text": "Create a website for my Makeup Studio lah."
+    },
+    {
+      "id": 144,
+      "category": "makeup-studio",
+      "kind": "business",
+      "template": "beauty",
+      "text": "Can help build Makeup Studio page leh?"
+    },
+    {
+      "id": 145,
+      "category": "makeup-studio",
+      "kind": "business",
+      "template": "beauty",
+      "text": "I need a Makeup Studio website, name it Vivek Makeup Studio."
+    },
+    {
+      "id": 146,
+      "category": "lash-studio",
+      "kind": "business",
+      "template": "beauty",
+      "text": "Make me a Eyelash Studio page in Singapore."
+    },
+    {
+      "id": 147,
+      "category": "lash-studio",
+      "kind": "business",
+      "template": "beauty",
+      "text": "I run a Eyelash Studio called Vivek Eyelash Studio."
+    },
+    {
+      "id": 148,
+      "category": "lash-studio",
+      "kind": "business",
+      "template": "beauty",
+      "text": "Create a website for my Eyelash Studio lah."
+    },
+    {
+      "id": 149,
+      "category": "lash-studio",
+      "kind": "business",
+      "template": "beauty",
+      "text": "Can help build Eyelash Studio page leh?"
+    },
+    {
+      "id": 150,
+      "category": "lash-studio",
+      "kind": "business",
+      "template": "beauty",
+      "text": "I need a Eyelash Studio website, name it Vivek Eyelash Studio."
+    },
+    {
+      "id": 151,
+      "category": "skin-clinic",
+      "kind": "business",
+      "template": "beauty",
+      "text": "Make me a Skin Clinic page in Singapore."
+    },
+    {
+      "id": 152,
+      "category": "skin-clinic",
+      "kind": "business",
+      "template": "beauty",
+      "text": "I run a Skin Clinic called Vivek Skin Clinic."
+    },
+    {
+      "id": 153,
+      "category": "skin-clinic",
+      "kind": "business",
+      "template": "beauty",
+      "text": "Create a website for my Skin Clinic lah."
+    },
+    {
+      "id": 154,
+      "category": "skin-clinic",
+      "kind": "business",
+      "template": "beauty",
+      "text": "Can help build Skin Clinic page leh?"
+    },
+    {
+      "id": 155,
+      "category": "skin-clinic",
+      "kind": "business",
+      "template": "beauty",
+      "text": "I need a Skin Clinic website, name it Vivek Skin Clinic."
+    },
+    {
+      "id": 156,
+      "category": "grooming",
+      "kind": "business",
+      "template": "beauty",
+      "text": "Make me a Grooming Service page in Singapore."
+    },
+    {
+      "id": 157,
+      "category": "grooming",
+      "kind": "business",
+      "template": "beauty",
+      "text": "I run a Grooming Service called Vivek Grooming Service."
+    },
+    {
+      "id": 158,
+      "category": "grooming",
+      "kind": "business",
+      "template": "beauty",
+      "text": "Create a website for my Grooming Service lah."
+    },
+    {
+      "id": 159,
+      "category": "grooming",
+      "kind": "business",
+      "template": "beauty",
+      "text": "Can help build Grooming Service page leh?"
+    },
+    {
+      "id": 160,
+      "category": "grooming",
+      "kind": "business",
+      "template": "beauty",
+      "text": "I need a Grooming Service website, name it Vivek Grooming Service."
+    },
+    {
+      "id": 161,
+      "category": "game-zone",
+      "kind": "business",
+      "template": "gaming",
+      "text": "Make me a Game Zone page in Singapore."
+    },
+    {
+      "id": 162,
+      "category": "game-zone",
+      "kind": "business",
+      "template": "gaming",
+      "text": "I run a Game Zone called Vivek Game Zone."
+    },
+    {
+      "id": 163,
+      "category": "game-zone",
+      "kind": "business",
+      "template": "gaming",
+      "text": "Create a website for my Game Zone lah."
+    },
+    {
+      "id": 164,
+      "category": "game-zone",
+      "kind": "business",
+      "template": "gaming",
+      "text": "Can help build Game Zone page leh?"
+    },
+    {
+      "id": 165,
+      "category": "game-zone",
+      "kind": "business",
+      "template": "gaming",
+      "text": "I need a Game Zone website, name it Vivek Game Zone."
+    },
+    {
+      "id": 166,
+      "category": "gaming-cafe",
+      "kind": "business",
+      "template": "gaming",
+      "text": "Make me a Gaming Cafe page in Singapore."
+    },
+    {
+      "id": 167,
+      "category": "gaming-cafe",
+      "kind": "business",
+      "template": "gaming",
+      "text": "I run a Gaming Cafe called Vivek Gaming Cafe."
+    },
+    {
+      "id": 168,
+      "category": "gaming-cafe",
+      "kind": "business",
+      "template": "gaming",
+      "text": "Create a website for my Gaming Cafe lah."
+    },
+    {
+      "id": 169,
+      "category": "gaming-cafe",
+      "kind": "business",
+      "template": "gaming",
+      "text": "Can help build Gaming Cafe page leh?"
+    },
+    {
+      "id": 170,
+      "category": "gaming-cafe",
+      "kind": "business",
+      "template": "gaming",
+      "text": "I need a Gaming Cafe website, name it Vivek Gaming Cafe."
+    },
+    {
+      "id": 171,
+      "category": "esports-cafe",
+      "kind": "business",
+      "template": "gaming",
+      "text": "Make me a Esports Cafe page in Singapore."
+    },
+    {
+      "id": 172,
+      "category": "esports-cafe",
+      "kind": "business",
+      "template": "gaming",
+      "text": "I run a Esports Cafe called Vivek Esports Cafe."
+    },
+    {
+      "id": 173,
+      "category": "esports-cafe",
+      "kind": "business",
+      "template": "gaming",
+      "text": "Create a website for my Esports Cafe lah."
+    },
+    {
+      "id": 174,
+      "category": "esports-cafe",
+      "kind": "business",
+      "template": "gaming",
+      "text": "Can help build Esports Cafe page leh?"
+    },
+    {
+      "id": 175,
+      "category": "esports-cafe",
+      "kind": "business",
+      "template": "gaming",
+      "text": "I need a Esports Cafe website, name it Vivek Esports Cafe."
+    },
+    {
+      "id": 176,
+      "category": "arcade",
+      "kind": "business",
+      "template": "gaming",
+      "text": "Make me a Arcade page in Singapore."
+    },
+    {
+      "id": 177,
+      "category": "arcade",
+      "kind": "business",
+      "template": "gaming",
+      "text": "I run a Arcade called Vivek Arcade."
+    },
+    {
+      "id": 178,
+      "category": "arcade",
+      "kind": "business",
+      "template": "gaming",
+      "text": "Create a website for my Arcade lah."
+    },
+    {
+      "id": 179,
+      "category": "arcade",
+      "kind": "business",
+      "template": "gaming",
+      "text": "Can help build Arcade page leh?"
+    },
+    {
+      "id": 180,
+      "category": "arcade",
+      "kind": "business",
+      "template": "gaming",
+      "text": "I need a Arcade website, name it Vivek Arcade."
+    },
+    {
+      "id": 181,
+      "category": "console-shop",
+      "kind": "business",
+      "template": "gaming",
+      "text": "Make me a Console Shop page in Singapore."
+    },
+    {
+      "id": 182,
+      "category": "console-shop",
+      "kind": "business",
+      "template": "gaming",
+      "text": "I run a Console Shop called Vivek Console Shop."
+    },
+    {
+      "id": 183,
+      "category": "console-shop",
+      "kind": "business",
+      "template": "gaming",
+      "text": "Create a website for my Console Shop lah."
+    },
+    {
+      "id": 184,
+      "category": "console-shop",
+      "kind": "business",
+      "template": "gaming",
+      "text": "Can help build Console Shop page leh?"
+    },
+    {
+      "id": 185,
+      "category": "console-shop",
+      "kind": "business",
+      "template": "gaming",
+      "text": "I need a Console Shop website, name it Vivek Console Shop."
+    },
+    {
+      "id": 186,
+      "category": "pc-build",
+      "kind": "business",
+      "template": "gaming",
+      "text": "Make me a PC Build Shop page in Singapore."
+    },
+    {
+      "id": 187,
+      "category": "pc-build",
+      "kind": "business",
+      "template": "gaming",
+      "text": "I run a PC Build Shop called Vivek PC Build."
+    },
+    {
+      "id": 188,
+      "category": "pc-build",
+      "kind": "business",
+      "template": "gaming",
+      "text": "Create a website for my PC Build Shop lah."
+    },
+    {
+      "id": 189,
+      "category": "pc-build",
+      "kind": "business",
+      "template": "gaming",
+      "text": "Can help build PC Build Shop page leh?"
+    },
+    {
+      "id": 190,
+      "category": "pc-build",
+      "kind": "business",
+      "template": "gaming",
+      "text": "I need a PC Build Shop website, name it Vivek PC Build."
+    },
+    {
+      "id": 191,
+      "category": "plumber",
+      "kind": "business",
+      "template": "service",
+      "text": "Make me a Plumbing Service page in Singapore."
+    },
+    {
+      "id": 192,
+      "category": "plumber",
+      "kind": "business",
+      "template": "service",
+      "text": "I run a Plumbing Service called Vivek Plumbing Service."
+    },
+    {
+      "id": 193,
+      "category": "plumber",
+      "kind": "business",
+      "template": "service",
+      "text": "Create a website for my Plumbing Service lah."
+    },
+    {
+      "id": 194,
+      "category": "plumber",
+      "kind": "business",
+      "template": "service",
+      "text": "Can help build Plumbing Service page leh?"
+    },
+    {
+      "id": 195,
+      "category": "plumber",
+      "kind": "business",
+      "template": "service",
+      "text": "I need a Plumbing Service website, name it Vivek Plumbing Service."
+    },
+    {
+      "id": 196,
+      "category": "aircon-repair",
+      "kind": "business",
+      "template": "service",
+      "text": "Make me a Aircon Repair page in Singapore."
+    },
+    {
+      "id": 197,
+      "category": "aircon-repair",
+      "kind": "business",
+      "template": "service",
+      "text": "I run a Aircon Repair called Vivek Aircon Repair."
+    },
+    {
+      "id": 198,
+      "category": "aircon-repair",
+      "kind": "business",
+      "template": "service",
+      "text": "Create a website for my Aircon Repair lah."
+    },
+    {
+      "id": 199,
+      "category": "aircon-repair",
+      "kind": "business",
+      "template": "service",
+      "text": "Can help build Aircon Repair page leh?"
+    },
+    {
+      "id": 200,
+      "category": "aircon-repair",
+      "kind": "business",
+      "template": "service",
+      "text": "I need a Aircon Repair website, name it Vivek Aircon Repair."
+    },
+    {
+      "id": 201,
+      "category": "tutor",
+      "kind": "business",
+      "template": "service",
+      "text": "Make me a Tutor page in Singapore."
+    },
+    {
+      "id": 202,
+      "category": "tutor",
+      "kind": "business",
+      "template": "service",
+      "text": "I run a Tutor called Vivek Tutor."
+    },
+    {
+      "id": 203,
+      "category": "tutor",
+      "kind": "business",
+      "template": "service",
+      "text": "Create a website for my Tutor lah."
+    },
+    {
+      "id": 204,
+      "category": "tutor",
+      "kind": "business",
+      "template": "service",
+      "text": "Can help build Tutor page leh?"
+    },
+    {
+      "id": 205,
+      "category": "tutor",
+      "kind": "business",
+      "template": "service",
+      "text": "I need a Tutor website, name it Vivek Tutor."
+    },
+    {
+      "id": 206,
+      "category": "tuition-centre",
+      "kind": "business",
+      "template": "service",
+      "text": "Make me a Tuition Centre page in Singapore."
+    },
+    {
+      "id": 207,
+      "category": "tuition-centre",
+      "kind": "business",
+      "template": "service",
+      "text": "I run a Tuition Centre called Vivek Tuition Centre."
+    },
+    {
+      "id": 208,
+      "category": "tuition-centre",
+      "kind": "business",
+      "template": "service",
+      "text": "Create a website for my Tuition Centre lah."
+    },
+    {
+      "id": 209,
+      "category": "tuition-centre",
+      "kind": "business",
+      "template": "service",
+      "text": "Can help build Tuition Centre page leh?"
+    },
+    {
+      "id": 210,
+      "category": "tuition-centre",
+      "kind": "business",
+      "template": "service",
+      "text": "I need a Tuition Centre website, name it Vivek Tuition Centre."
+    },
+    {
+      "id": 211,
+      "category": "cleaning",
+      "kind": "business",
+      "template": "service",
+      "text": "Make me a Cleaning Service page in Singapore."
+    },
+    {
+      "id": 212,
+      "category": "cleaning",
+      "kind": "business",
+      "template": "service",
+      "text": "I run a Cleaning Service called Vivek Cleaning Service."
+    },
+    {
+      "id": 213,
+      "category": "cleaning",
+      "kind": "business",
+      "template": "service",
+      "text": "Create a website for my Cleaning Service lah."
+    },
+    {
+      "id": 214,
+      "category": "cleaning",
+      "kind": "business",
+      "template": "service",
+      "text": "Can help build Cleaning Service page leh?"
+    },
+    {
+      "id": 215,
+      "category": "cleaning",
+      "kind": "business",
+      "template": "service",
+      "text": "I need a Cleaning Service website, name it Vivek Cleaning Service."
+    },
+    {
+      "id": 216,
+      "category": "moving",
+      "kind": "business",
+      "template": "service",
+      "text": "Make me a Moving Service page in Singapore."
+    },
+    {
+      "id": 217,
+      "category": "moving",
+      "kind": "business",
+      "template": "service",
+      "text": "I run a Moving Service called Vivek Moving Service."
+    },
+    {
+      "id": 218,
+      "category": "moving",
+      "kind": "business",
+      "template": "service",
+      "text": "Create a website for my Moving Service lah."
+    },
+    {
+      "id": 219,
+      "category": "moving",
+      "kind": "business",
+      "template": "service",
+      "text": "Can help build Moving Service page leh?"
+    },
+    {
+      "id": 220,
+      "category": "moving",
+      "kind": "business",
+      "template": "service",
+      "text": "I need a Moving Service website, name it Vivek Moving Service."
+    },
+    {
+      "id": 221,
+      "category": "locksmith",
+      "kind": "business",
+      "template": "service",
+      "text": "Make me a Locksmith page in Singapore."
+    },
+    {
+      "id": 222,
+      "category": "locksmith",
+      "kind": "business",
+      "template": "service",
+      "text": "I run a Locksmith called Vivek Locksmith."
+    },
+    {
+      "id": 223,
+      "category": "locksmith",
+      "kind": "business",
+      "template": "service",
+      "text": "Create a website for my Locksmith lah."
+    },
+    {
+      "id": 224,
+      "category": "locksmith",
+      "kind": "business",
+      "template": "service",
+      "text": "Can help build Locksmith page leh?"
+    },
+    {
+      "id": 225,
+      "category": "locksmith",
+      "kind": "business",
+      "template": "service",
+      "text": "I need a Locksmith website, name it Vivek Locksmith."
+    },
+    {
+      "id": 226,
+      "category": "photocopy",
+      "kind": "business",
+      "template": "service",
+      "text": "Make me a Photocopy Shop page in Singapore."
+    },
+    {
+      "id": 227,
+      "category": "photocopy",
+      "kind": "business",
+      "template": "service",
+      "text": "I run a Photocopy Shop called Vivek Photocopy Shop."
+    },
+    {
+      "id": 228,
+      "category": "photocopy",
+      "kind": "business",
+      "template": "service",
+      "text": "Create a website for my Photocopy Shop lah."
+    },
+    {
+      "id": 229,
+      "category": "photocopy",
+      "kind": "business",
+      "template": "service",
+      "text": "Can help build Photocopy Shop page leh?"
+    },
+    {
+      "id": 230,
+      "category": "photocopy",
+      "kind": "business",
+      "template": "service",
+      "text": "I need a Photocopy Shop website, name it Vivek Photocopy Shop."
+    },
+    {
+      "id": 231,
+      "category": "watch-repair",
+      "kind": "business",
+      "template": "service",
+      "text": "Make me a Watch Repair page in Singapore."
+    },
+    {
+      "id": 232,
+      "category": "watch-repair",
+      "kind": "business",
+      "template": "service",
+      "text": "I run a Watch Repair called Vivek Watch Repair."
+    },
+    {
+      "id": 233,
+      "category": "watch-repair",
+      "kind": "business",
+      "template": "service",
+      "text": "Create a website for my Watch Repair lah."
+    },
+    {
+      "id": 234,
+      "category": "watch-repair",
+      "kind": "business",
+      "template": "service",
+      "text": "Can help build Watch Repair page leh?"
+    },
+    {
+      "id": 235,
+      "category": "watch-repair",
+      "kind": "business",
+      "template": "service",
+      "text": "I need a Watch Repair website, name it Vivek Watch Repair."
+    },
+    {
+      "id": 236,
+      "category": "phone-repair",
+      "kind": "business",
+      "template": "service",
+      "text": "Make me a Phone Repair page in Singapore."
+    },
+    {
+      "id": 237,
+      "category": "phone-repair",
+      "kind": "business",
+      "template": "service",
+      "text": "I run a Phone Repair called Vivek Phone Repair."
+    },
+    {
+      "id": 238,
+      "category": "phone-repair",
+      "kind": "business",
+      "template": "service",
+      "text": "Create a website for my Phone Repair lah."
+    },
+    {
+      "id": 239,
+      "category": "phone-repair",
+      "kind": "business",
+      "template": "service",
+      "text": "Can help build Phone Repair page leh?"
+    },
+    {
+      "id": 240,
+      "category": "phone-repair",
+      "kind": "business",
+      "template": "service",
+      "text": "I need a Phone Repair website, name it Vivek Phone Repair."
+    },
+    {
+      "id": 241,
+      "category": "photography",
+      "kind": "business",
+      "template": "service",
+      "text": "Make me a Photography page in Singapore."
+    },
+    {
+      "id": 242,
+      "category": "photography",
+      "kind": "business",
+      "template": "service",
+      "text": "I run a Photography called Vivek Photography."
+    },
+    {
+      "id": 243,
+      "category": "photography",
+      "kind": "business",
+      "template": "service",
+      "text": "Create a website for my Photography lah."
+    },
+    {
+      "id": 244,
+      "category": "photography",
+      "kind": "business",
+      "template": "service",
+      "text": "Can help build Photography page leh?"
+    },
+    {
+      "id": 245,
+      "category": "photography",
+      "kind": "business",
+      "template": "service",
+      "text": "I need a Photography website, name it Vivek Photography."
+    },
+    {
+      "id": 246,
+      "category": "florist",
+      "kind": "business",
+      "template": "service",
+      "text": "Make me a Florist page in Singapore."
+    },
+    {
+      "id": 247,
+      "category": "florist",
+      "kind": "business",
+      "template": "service",
+      "text": "I run a Florist called Vivek Florist."
+    },
+    {
+      "id": 248,
+      "category": "florist",
+      "kind": "business",
+      "template": "service",
+      "text": "Create a website for my Florist lah."
+    },
+    {
+      "id": 249,
+      "category": "florist",
+      "kind": "business",
+      "template": "service",
+      "text": "Can help build Florist page leh?"
+    },
+    {
+      "id": 250,
+      "category": "florist",
+      "kind": "business",
+      "template": "service",
+      "text": "I need a Florist website, name it Vivek Florist."
+    },
+    {
+      "id": 251,
+      "category": "pet-grooming",
+      "kind": "business",
+      "template": "service",
+      "text": "Make me a Pet Grooming page in Singapore."
+    },
+    {
+      "id": 252,
+      "category": "pet-grooming",
+      "kind": "business",
+      "template": "service",
+      "text": "I run a Pet Grooming called Vivek Pet Grooming."
+    },
+    {
+      "id": 253,
+      "category": "pet-grooming",
+      "kind": "business",
+      "template": "service",
+      "text": "Create a website for my Pet Grooming lah."
+    },
+    {
+      "id": 254,
+      "category": "pet-grooming",
+      "kind": "business",
+      "template": "service",
+      "text": "Can help build Pet Grooming page leh?"
+    },
+    {
+      "id": 255,
+      "category": "pet-grooming",
+      "kind": "business",
+      "template": "service",
+      "text": "I need a Pet Grooming website, name it Vivek Pet Grooming."
+    },
+    {
+      "id": 256,
+      "category": "car-wash",
+      "kind": "business",
+      "template": "service",
+      "text": "Make me a Car Wash page in Singapore."
+    },
+    {
+      "id": 257,
+      "category": "car-wash",
+      "kind": "business",
+      "template": "service",
+      "text": "I run a Car Wash called Vivek Car Wash."
+    },
+    {
+      "id": 258,
+      "category": "car-wash",
+      "kind": "business",
+      "template": "service",
+      "text": "Create a website for my Car Wash lah."
+    },
+    {
+      "id": 259,
+      "category": "car-wash",
+      "kind": "business",
+      "template": "service",
+      "text": "Can help build Car Wash page leh?"
+    },
+    {
+      "id": 260,
+      "category": "car-wash",
+      "kind": "business",
+      "template": "service",
+      "text": "I need a Car Wash website, name it Vivek Car Wash."
+    },
+    {
+      "id": 261,
+      "category": "accounting",
+      "kind": "business",
+      "template": "service",
+      "text": "Make me a Accounting Service page in Singapore."
+    },
+    {
+      "id": 262,
+      "category": "accounting",
+      "kind": "business",
+      "template": "service",
+      "text": "I run a Accounting Service called Vivek Accounting Service."
+    },
+    {
+      "id": 263,
+      "category": "accounting",
+      "kind": "business",
+      "template": "service",
+      "text": "Create a website for my Accounting Service lah."
+    },
+    {
+      "id": 264,
+      "category": "accounting",
+      "kind": "business",
+      "template": "service",
+      "text": "Can help build Accounting Service page leh?"
+    },
+    {
+      "id": 265,
+      "category": "accounting",
+      "kind": "business",
+      "template": "service",
+      "text": "I need a Accounting Service website, name it Vivek Accounting Service."
+    },
+    {
+      "id": 266,
+      "category": "laundry",
+      "kind": "business",
+      "template": "service",
+      "text": "Make me a Laundry Service page in Singapore."
+    },
+    {
+      "id": 267,
+      "category": "laundry",
+      "kind": "business",
+      "template": "service",
+      "text": "I run a Laundry Service called Vivek Laundry Service."
+    },
+    {
+      "id": 268,
+      "category": "laundry",
+      "kind": "business",
+      "template": "service",
+      "text": "Create a website for my Laundry Service lah."
+    },
+    {
+      "id": 269,
+      "category": "laundry",
+      "kind": "business",
+      "template": "service",
+      "text": "Can help build Laundry Service page leh?"
+    },
+    {
+      "id": 270,
+      "category": "laundry",
+      "kind": "business",
+      "template": "service",
+      "text": "I need a Laundry Service website, name it Vivek Laundry Service."
+    },
+    {
+      "id": 271,
+      "category": "web-design",
+      "kind": "business",
+      "template": "portfolio",
+      "text": "Make me a Web Designer page in Singapore."
+    },
+    {
+      "id": 272,
+      "category": "web-design",
+      "kind": "business",
+      "template": "portfolio",
+      "text": "I run a Web Designer called Vivek Web Designer."
+    },
+    {
+      "id": 273,
+      "category": "web-design",
+      "kind": "business",
+      "template": "portfolio",
+      "text": "Create a website for my Web Designer lah."
+    },
+    {
+      "id": 274,
+      "category": "web-design",
+      "kind": "business",
+      "template": "portfolio",
+      "text": "Can help build Web Designer page leh?"
+    },
+    {
+      "id": 275,
+      "category": "web-design",
+      "kind": "business",
+      "template": "portfolio",
+      "text": "I need a Web Designer website, name it Vivek Web Designer."
+    },
+    {
+      "id": 276,
+      "category": "graphic-design",
+      "kind": "business",
+      "template": "portfolio",
+      "text": "Make me a Graphic Designer page in Singapore."
+    },
+    {
+      "id": 277,
+      "category": "graphic-design",
+      "kind": "business",
+      "template": "portfolio",
+      "text": "I run a Graphic Designer called Vivek Graphic Designer."
+    },
+    {
+      "id": 278,
+      "category": "graphic-design",
+      "kind": "business",
+      "template": "portfolio",
+      "text": "Create a website for my Graphic Designer lah."
+    },
+    {
+      "id": 279,
+      "category": "graphic-design",
+      "kind": "business",
+      "template": "portfolio",
+      "text": "Can help build Graphic Designer page leh?"
+    },
+    {
+      "id": 280,
+      "category": "graphic-design",
+      "kind": "business",
+      "template": "portfolio",
+      "text": "I need a Graphic Designer website, name it Vivek Graphic Designer."
+    },
+    {
+      "id": 281,
+      "category": "artist",
+      "kind": "business",
+      "template": "portfolio",
+      "text": "Make me a Artist Portfolio page in Singapore."
+    },
+    {
+      "id": 282,
+      "category": "artist",
+      "kind": "business",
+      "template": "portfolio",
+      "text": "I run a Artist Portfolio called Vivek Artist Portfolio."
+    },
+    {
+      "id": 283,
+      "category": "artist",
+      "kind": "business",
+      "template": "portfolio",
+      "text": "Create a website for my Artist Portfolio lah."
+    },
+    {
+      "id": 284,
+      "category": "artist",
+      "kind": "business",
+      "template": "portfolio",
+      "text": "Can help build Artist Portfolio page leh?"
+    },
+    {
+      "id": 285,
+      "category": "artist",
+      "kind": "business",
+      "template": "portfolio",
+      "text": "I need a Artist Portfolio website, name it Vivek Artist Portfolio."
+    },
+    {
+      "id": 286,
+      "category": "festival",
+      "kind": "general",
+      "template": "event",
+      "text": "Make me a Festival page in Singapore."
+    },
+    {
+      "id": 287,
+      "category": "festival",
+      "kind": "general",
+      "template": "event",
+      "text": "I run a Festival called Vivek Festival."
+    },
+    {
+      "id": 288,
+      "category": "festival",
+      "kind": "general",
+      "template": "event",
+      "text": "Create a website for my Festival lah."
+    },
+    {
+      "id": 289,
+      "category": "festival",
+      "kind": "general",
+      "template": "event",
+      "text": "Can help build Festival page leh?"
+    },
+    {
+      "id": 290,
+      "category": "festival",
+      "kind": "general",
+      "template": "event",
+      "text": "I need a Festival website, name it Vivek Festival."
+    },
+    {
+      "id": 291,
+      "category": "charity-run",
+      "kind": "general",
+      "template": "event",
+      "text": "Make me a Charity Run page in Singapore."
+    },
+    {
+      "id": 292,
+      "category": "charity-run",
+      "kind": "general",
+      "template": "event",
+      "text": "I run a Charity Run called Vivek Charity Run."
+    },
+    {
+      "id": 293,
+      "category": "charity-run",
+      "kind": "general",
+      "template": "event",
+      "text": "Create a website for my Charity Run lah."
+    },
+    {
+      "id": 294,
+      "category": "charity-run",
+      "kind": "general",
+      "template": "event",
+      "text": "Can help build Charity Run page leh?"
+    },
+    {
+      "id": 295,
+      "category": "charity-run",
+      "kind": "general",
+      "template": "event",
+      "text": "I need a Charity Run website, name it Vivek Charity Run."
+    },
+    {
+      "id": 296,
+      "category": "community-event",
+      "kind": "general",
+      "template": "event",
+      "text": "Make me a Community Event page in Singapore."
+    },
+    {
+      "id": 297,
+      "category": "community-event",
+      "kind": "general",
+      "template": "event",
+      "text": "I run a Community Event called Vivek Community Event."
+    },
+    {
+      "id": 298,
+      "category": "community-event",
+      "kind": "general",
+      "template": "event",
+      "text": "Create a website for my Community Event lah."
+    },
+    {
+      "id": 299,
+      "category": "community-event",
+      "kind": "general",
+      "template": "event",
+      "text": "Can help build Community Event page leh?"
+    },
+    {
+      "id": 300,
+      "category": "community-event",
+      "kind": "general",
+      "template": "event",
+      "text": "I need a Community Event website, name it Vivek Community Event."
+    },
+    {
+      "id": 301,
+      "category": "school-fundraiser",
+      "kind": "general",
+      "template": "event",
+      "text": "Make me a School Fundraiser page in Singapore."
+    },
+    {
+      "id": 302,
+      "category": "school-fundraiser",
+      "kind": "general",
+      "template": "event",
+      "text": "I run a School Fundraiser called Vivek School Fundraiser."
+    },
+    {
+      "id": 303,
+      "category": "school-fundraiser",
+      "kind": "general",
+      "template": "event",
+      "text": "Create a website for my School Fundraiser lah."
+    },
+    {
+      "id": 304,
+      "category": "school-fundraiser",
+      "kind": "general",
+      "template": "event",
+      "text": "Can help build School Fundraiser page leh?"
+    },
+    {
+      "id": 305,
+      "category": "school-fundraiser",
+      "kind": "general",
+      "template": "event",
+      "text": "I need a School Fundraiser website, name it Vivek School Fundraiser."
+    },
+    {
+      "id": 306,
+      "category": "bazaar",
+      "kind": "general",
+      "template": "event",
+      "text": "Make me a Neighbourhood Bazaar page in Singapore."
+    },
+    {
+      "id": 307,
+      "category": "bazaar",
+      "kind": "general",
+      "template": "event",
+      "text": "I run a Neighbourhood Bazaar called Vivek Neighbourhood Bazaar."
+    },
+    {
+      "id": 308,
+      "category": "bazaar",
+      "kind": "general",
+      "template": "event",
+      "text": "Create a website for my Neighbourhood Bazaar lah."
+    },
+    {
+      "id": 309,
+      "category": "bazaar",
+      "kind": "general",
+      "template": "event",
+      "text": "Can help build Neighbourhood Bazaar page leh?"
+    },
+    {
+      "id": 310,
+      "category": "bazaar",
+      "kind": "general",
+      "template": "event",
+      "text": "I need a Neighbourhood Bazaar website, name it Vivek Neighbourhood Bazaar."
+    },
+    {
+      "id": 311,
+      "category": "holiday-party",
+      "kind": "general",
+      "template": "event",
+      "text": "Make me a Holiday Party page in Singapore."
+    },
+    {
+      "id": 312,
+      "category": "holiday-party",
+      "kind": "general",
+      "template": "event",
+      "text": "I run a Holiday Party called Vivek Holiday Party."
+    },
+    {
+      "id": 313,
+      "category": "holiday-party",
+      "kind": "general",
+      "template": "event",
+      "text": "Create a website for my Holiday Party lah."
+    },
+    {
+      "id": 314,
+      "category": "holiday-party",
+      "kind": "general",
+      "template": "event",
+      "text": "Can help build Holiday Party page leh?"
+    },
+    {
+      "id": 315,
+      "category": "holiday-party",
+      "kind": "general",
+      "template": "event",
+      "text": "I need a Holiday Party website, name it Vivek Holiday Party."
+    },
+    {
+      "id": 316,
+      "category": "wedding",
+      "kind": "general",
+      "template": "event",
+      "text": "Make me a Wedding page in Singapore."
+    },
+    {
+      "id": 317,
+      "category": "wedding",
+      "kind": "general",
+      "template": "event",
+      "text": "I run a Wedding called Vivek Wedding."
+    },
+    {
+      "id": 318,
+      "category": "wedding",
+      "kind": "general",
+      "template": "event",
+      "text": "Create a website for my Wedding lah."
+    },
+    {
+      "id": 319,
+      "category": "wedding",
+      "kind": "general",
+      "template": "event",
+      "text": "Can help build Wedding page leh?"
+    },
+    {
+      "id": 320,
+      "category": "wedding",
+      "kind": "general",
+      "template": "event",
+      "text": "I need a Wedding website, name it Vivek Wedding."
+    },
+    {
+      "id": 321,
+      "category": "birthday",
+      "kind": "general",
+      "template": "event",
+      "text": "Make me a Birthday Party page in Singapore."
+    },
+    {
+      "id": 322,
+      "category": "birthday",
+      "kind": "general",
+      "template": "event",
+      "text": "I run a Birthday Party called Vivek Birthday Party."
+    },
+    {
+      "id": 323,
+      "category": "birthday",
+      "kind": "general",
+      "template": "event",
+      "text": "Create a website for my Birthday Party lah."
+    },
+    {
+      "id": 324,
+      "category": "birthday",
+      "kind": "general",
+      "template": "event",
+      "text": "Can help build Birthday Party page leh?"
+    },
+    {
+      "id": 325,
+      "category": "birthday",
+      "kind": "general",
+      "template": "event",
+      "text": "I need a Birthday Party website, name it Vivek Birthday Party."
+    },
+    {
+      "id": 326,
+      "category": "reunion-dinner",
+      "kind": "general",
+      "template": "event",
+      "text": "Make me a Reunion Dinner page in Singapore."
+    },
+    {
+      "id": 327,
+      "category": "reunion-dinner",
+      "kind": "general",
+      "template": "event",
+      "text": "I run a Reunion Dinner called Vivek Reunion Dinner."
+    },
+    {
+      "id": 328,
+      "category": "reunion-dinner",
+      "kind": "general",
+      "template": "event",
+      "text": "Create a website for my Reunion Dinner lah."
+    },
+    {
+      "id": 329,
+      "category": "reunion-dinner",
+      "kind": "general",
+      "template": "event",
+      "text": "Can help build Reunion Dinner page leh?"
+    },
+    {
+      "id": 330,
+      "category": "reunion-dinner",
+      "kind": "general",
+      "template": "event",
+      "text": "I need a Reunion Dinner website, name it Vivek Reunion Dinner."
+    },
+    {
+      "id": 331,
+      "category": "office-party",
+      "kind": "general",
+      "template": "event",
+      "text": "Make me a Office Party page in Singapore."
+    },
+    {
+      "id": 332,
+      "category": "office-party",
+      "kind": "general",
+      "template": "event",
+      "text": "I run a Office Party called Vivek Office Party."
+    },
+    {
+      "id": 333,
+      "category": "office-party",
+      "kind": "general",
+      "template": "event",
+      "text": "Create a website for my Office Party lah."
+    },
+    {
+      "id": 334,
+      "category": "office-party",
+      "kind": "general",
+      "template": "event",
+      "text": "Can help build Office Party page leh?"
+    },
+    {
+      "id": 335,
+      "category": "office-party",
+      "kind": "general",
+      "template": "event",
+      "text": "I need a Office Party website, name it Vivek Office Party."
+    },
+    {
+      "id": 336,
+      "category": "product-launch",
+      "kind": "general",
+      "template": "event",
+      "text": "Make me a Product Launch page in Singapore."
+    },
+    {
+      "id": 337,
+      "category": "product-launch",
+      "kind": "general",
+      "template": "event",
+      "text": "I run a Product Launch called Vivek Product Launch."
+    },
+    {
+      "id": 338,
+      "category": "product-launch",
+      "kind": "general",
+      "template": "event",
+      "text": "Create a website for my Product Launch lah."
+    },
+    {
+      "id": 339,
+      "category": "product-launch",
+      "kind": "general",
+      "template": "event",
+      "text": "Can help build Product Launch page leh?"
+    },
+    {
+      "id": 340,
+      "category": "product-launch",
+      "kind": "general",
+      "template": "event",
+      "text": "I need a Product Launch website, name it Vivek Product Launch."
+    },
+    {
+      "id": 341,
+      "category": "workshop",
+      "kind": "general",
+      "template": "event",
+      "text": "Make me a Workshop page in Singapore."
+    },
+    {
+      "id": 342,
+      "category": "workshop",
+      "kind": "general",
+      "template": "event",
+      "text": "I run a Workshop called Vivek Workshop."
+    },
+    {
+      "id": 343,
+      "category": "workshop",
+      "kind": "general",
+      "template": "event",
+      "text": "Create a website for my Workshop lah."
+    },
+    {
+      "id": 344,
+      "category": "workshop",
+      "kind": "general",
+      "template": "event",
+      "text": "Can help build Workshop page leh?"
+    },
+    {
+      "id": 345,
+      "category": "workshop",
+      "kind": "general",
+      "template": "event",
+      "text": "I need a Workshop website, name it Vivek Workshop."
+    },
+    {
+      "id": 346,
+      "category": "seminar",
+      "kind": "general",
+      "template": "event",
+      "text": "Make me a Seminar page in Singapore."
+    },
+    {
+      "id": 347,
+      "category": "seminar",
+      "kind": "general",
+      "template": "event",
+      "text": "I run a Seminar called Vivek Seminar."
+    },
+    {
+      "id": 348,
+      "category": "seminar",
+      "kind": "general",
+      "template": "event",
+      "text": "Create a website for my Seminar lah."
+    },
+    {
+      "id": 349,
+      "category": "seminar",
+      "kind": "general",
+      "template": "event",
+      "text": "Can help build Seminar page leh?"
+    },
+    {
+      "id": 350,
+      "category": "seminar",
+      "kind": "general",
+      "template": "event",
+      "text": "I need a Seminar website, name it Vivek Seminar."
+    },
+    {
+      "id": 351,
+      "category": "concert",
+      "kind": "general",
+      "template": "event",
+      "text": "Make me a Concert page in Singapore."
+    },
+    {
+      "id": 352,
+      "category": "concert",
+      "kind": "general",
+      "template": "event",
+      "text": "I run a Concert called Vivek Concert."
+    },
+    {
+      "id": 353,
+      "category": "concert",
+      "kind": "general",
+      "template": "event",
+      "text": "Create a website for my Concert lah."
+    },
+    {
+      "id": 354,
+      "category": "concert",
+      "kind": "general",
+      "template": "event",
+      "text": "Can help build Concert page leh?"
+    },
+    {
+      "id": 355,
+      "category": "concert",
+      "kind": "general",
+      "template": "event",
+      "text": "I need a Concert website, name it Vivek Concert."
+    },
+    {
+      "id": 356,
+      "category": "art-exhibition",
+      "kind": "general",
+      "template": "event",
+      "text": "Make me a Art Exhibition page in Singapore."
+    },
+    {
+      "id": 357,
+      "category": "art-exhibition",
+      "kind": "general",
+      "template": "event",
+      "text": "I run a Art Exhibition called Vivek Art Exhibition."
+    },
+    {
+      "id": 358,
+      "category": "art-exhibition",
+      "kind": "general",
+      "template": "event",
+      "text": "Create a website for my Art Exhibition lah."
+    },
+    {
+      "id": 359,
+      "category": "art-exhibition",
+      "kind": "general",
+      "template": "event",
+      "text": "Can help build Art Exhibition page leh?"
+    },
+    {
+      "id": 360,
+      "category": "art-exhibition",
+      "kind": "general",
+      "template": "event",
+      "text": "I need a Art Exhibition website, name it Vivek Art Exhibition."
+    },
+    {
+      "id": 361,
+      "category": "sports-tournament",
+      "kind": "general",
+      "template": "event",
+      "text": "Make me a Sports Tournament page in Singapore."
+    },
+    {
+      "id": 362,
+      "category": "sports-tournament",
+      "kind": "general",
+      "template": "event",
+      "text": "I run a Sports Tournament called Vivek Sports Tournament."
+    },
+    {
+      "id": 363,
+      "category": "sports-tournament",
+      "kind": "general",
+      "template": "event",
+      "text": "Create a website for my Sports Tournament lah."
+    },
+    {
+      "id": 364,
+      "category": "sports-tournament",
+      "kind": "general",
+      "template": "event",
+      "text": "Can help build Sports Tournament page leh?"
+    },
+    {
+      "id": 365,
+      "category": "sports-tournament",
+      "kind": "general",
+      "template": "event",
+      "text": "I need a Sports Tournament website, name it Vivek Sports Tournament."
+    },
+    {
+      "id": 366,
+      "category": "cooking-class",
+      "kind": "general",
+      "template": "event",
+      "text": "Make me a Cooking Class page in Singapore."
+    },
+    {
+      "id": 367,
+      "category": "cooking-class",
+      "kind": "general",
+      "template": "event",
+      "text": "I run a Cooking Class called Vivek Cooking Class."
+    },
+    {
+      "id": 368,
+      "category": "cooking-class",
+      "kind": "general",
+      "template": "event",
+      "text": "Create a website for my Cooking Class lah."
+    },
+    {
+      "id": 369,
+      "category": "cooking-class",
+      "kind": "general",
+      "template": "event",
+      "text": "Can help build Cooking Class page leh?"
+    },
+    {
+      "id": 370,
+      "category": "cooking-class",
+      "kind": "general",
+      "template": "event",
+      "text": "I need a Cooking Class website, name it Vivek Cooking Class."
+    },
+    {
+      "id": 371,
+      "category": "tuition-class",
+      "kind": "general",
+      "template": "event",
+      "text": "Make me a Tuition Class page in Singapore."
+    },
+    {
+      "id": 372,
+      "category": "tuition-class",
+      "kind": "general",
+      "template": "event",
+      "text": "I run a Tuition Class called Vivek Tuition Class."
+    },
+    {
+      "id": 373,
+      "category": "tuition-class",
+      "kind": "general",
+      "template": "event",
+      "text": "Create a website for my Tuition Class lah."
+    },
+    {
+      "id": 374,
+      "category": "tuition-class",
+      "kind": "general",
+      "template": "event",
+      "text": "Can help build Tuition Class page leh?"
+    },
+    {
+      "id": 375,
+      "category": "tuition-class",
+      "kind": "general",
+      "template": "event",
+      "text": "I need a Tuition Class website, name it Vivek Tuition Class."
+    },
+    {
+      "id": 376,
+      "category": "dance-class",
+      "kind": "general",
+      "template": "event",
+      "text": "Make me a Dance Class page in Singapore."
+    },
+    {
+      "id": 377,
+      "category": "dance-class",
+      "kind": "general",
+      "template": "event",
+      "text": "I run a Dance Class called Vivek Dance Class."
+    },
+    {
+      "id": 378,
+      "category": "dance-class",
+      "kind": "general",
+      "template": "event",
+      "text": "Create a website for my Dance Class lah."
+    },
+    {
+      "id": 379,
+      "category": "dance-class",
+      "kind": "general",
+      "template": "event",
+      "text": "Can help build Dance Class page leh?"
+    },
+    {
+      "id": 380,
+      "category": "dance-class",
+      "kind": "general",
+      "template": "event",
+      "text": "I need a Dance Class website, name it Vivek Dance Class."
+    },
+    {
+      "id": 381,
+      "category": "music-class",
+      "kind": "general",
+      "template": "event",
+      "text": "Make me a Music Class page in Singapore."
+    },
+    {
+      "id": 382,
+      "category": "music-class",
+      "kind": "general",
+      "template": "event",
+      "text": "I run a Music Class called Vivek Music Class."
+    },
+    {
+      "id": 383,
+      "category": "music-class",
+      "kind": "general",
+      "template": "event",
+      "text": "Create a website for my Music Class lah."
+    },
+    {
+      "id": 384,
+      "category": "music-class",
+      "kind": "general",
+      "template": "event",
+      "text": "Can help build Music Class page leh?"
+    },
+    {
+      "id": 385,
+      "category": "music-class",
+      "kind": "general",
+      "template": "event",
+      "text": "I need a Music Class website, name it Vivek Music Class."
+    },
+    {
+      "id": 386,
+      "category": "yoga-class",
+      "kind": "general",
+      "template": "event",
+      "text": "Make me a Yoga Class page in Singapore."
+    },
+    {
+      "id": 387,
+      "category": "yoga-class",
+      "kind": "general",
+      "template": "event",
+      "text": "I run a Yoga Class called Vivek Yoga Class."
+    },
+    {
+      "id": 388,
+      "category": "yoga-class",
+      "kind": "general",
+      "template": "event",
+      "text": "Create a website for my Yoga Class lah."
+    },
+    {
+      "id": 389,
+      "category": "yoga-class",
+      "kind": "general",
+      "template": "event",
+      "text": "Can help build Yoga Class page leh?"
+    },
+    {
+      "id": 390,
+      "category": "yoga-class",
+      "kind": "general",
+      "template": "event",
+      "text": "I need a Yoga Class website, name it Vivek Yoga Class."
+    },
+    {
+      "id": 391,
+      "category": "book-club",
+      "kind": "general",
+      "template": "event",
+      "text": "Make me a Book Club page in Singapore."
+    },
+    {
+      "id": 392,
+      "category": "book-club",
+      "kind": "general",
+      "template": "event",
+      "text": "I run a Book Club called Vivek Book Club."
+    },
+    {
+      "id": 393,
+      "category": "book-club",
+      "kind": "general",
+      "template": "event",
+      "text": "Create a website for my Book Club lah."
+    },
+    {
+      "id": 394,
+      "category": "book-club",
+      "kind": "general",
+      "template": "event",
+      "text": "Can help build Book Club page leh?"
+    },
+    {
+      "id": 395,
+      "category": "book-club",
+      "kind": "general",
+      "template": "event",
+      "text": "I need a Book Club website, name it Vivek Book Club."
+    },
+    {
+      "id": 396,
+      "category": "hiking-group",
+      "kind": "general",
+      "template": "event",
+      "text": "Make me a Hiking Group page in Singapore."
+    },
+    {
+      "id": 397,
+      "category": "hiking-group",
+      "kind": "general",
+      "template": "event",
+      "text": "I run a Hiking Group called Vivek Hiking Group."
+    },
+    {
+      "id": 398,
+      "category": "hiking-group",
+      "kind": "general",
+      "template": "event",
+      "text": "Create a website for my Hiking Group lah."
+    },
+    {
+      "id": 399,
+      "category": "hiking-group",
+      "kind": "general",
+      "template": "event",
+      "text": "Can help build Hiking Group page leh?"
+    },
+    {
+      "id": 400,
+      "category": "hiking-group",
+      "kind": "general",
+      "template": "event",
+      "text": "I need a Hiking Group website, name it Vivek Hiking Group."
+    },
+    {
+      "id": 401,
+      "category": "cycling-group",
+      "kind": "general",
+      "template": "event",
+      "text": "Make me a Cycling Group page in Singapore."
+    },
+    {
+      "id": 402,
+      "category": "cycling-group",
+      "kind": "general",
+      "template": "event",
+      "text": "I run a Cycling Group called Vivek Cycling Group."
+    },
+    {
+      "id": 403,
+      "category": "cycling-group",
+      "kind": "general",
+      "template": "event",
+      "text": "Create a website for my Cycling Group lah."
+    },
+    {
+      "id": 404,
+      "category": "cycling-group",
+      "kind": "general",
+      "template": "event",
+      "text": "Can help build Cycling Group page leh?"
+    },
+    {
+      "id": 405,
+      "category": "cycling-group",
+      "kind": "general",
+      "template": "event",
+      "text": "I need a Cycling Group website, name it Vivek Cycling Group."
+    },
+    {
+      "id": 406,
+      "category": "food-tour",
+      "kind": "general",
+      "template": "event",
+      "text": "Make me a Food Tour page in Singapore."
+    },
+    {
+      "id": 407,
+      "category": "food-tour",
+      "kind": "general",
+      "template": "event",
+      "text": "I run a Food Tour called Vivek Food Tour."
+    },
+    {
+      "id": 408,
+      "category": "food-tour",
+      "kind": "general",
+      "template": "event",
+      "text": "Create a website for my Food Tour lah."
+    },
+    {
+      "id": 409,
+      "category": "food-tour",
+      "kind": "general",
+      "template": "event",
+      "text": "Can help build Food Tour page leh?"
+    },
+    {
+      "id": 410,
+      "category": "food-tour",
+      "kind": "general",
+      "template": "event",
+      "text": "I need a Food Tour website, name it Vivek Food Tour."
+    },
+    {
+      "id": 411,
+      "category": "heritage-walk",
+      "kind": "general",
+      "template": "event",
+      "text": "Make me a Heritage Walk page in Singapore."
+    },
+    {
+      "id": 412,
+      "category": "heritage-walk",
+      "kind": "general",
+      "template": "event",
+      "text": "I run a Heritage Walk called Vivek Heritage Walk."
+    },
+    {
+      "id": 413,
+      "category": "heritage-walk",
+      "kind": "general",
+      "template": "event",
+      "text": "Create a website for my Heritage Walk lah."
+    },
+    {
+      "id": 414,
+      "category": "heritage-walk",
+      "kind": "general",
+      "template": "event",
+      "text": "Can help build Heritage Walk page leh?"
+    },
+    {
+      "id": 415,
+      "category": "heritage-walk",
+      "kind": "general",
+      "template": "event",
+      "text": "I need a Heritage Walk website, name it Vivek Heritage Walk."
+    },
+    {
+      "id": 416,
+      "category": "family-day",
+      "kind": "general",
+      "template": "event",
+      "text": "Make me a Family Day page in Singapore."
+    },
+    {
+      "id": 417,
+      "category": "family-day",
+      "kind": "general",
+      "template": "event",
+      "text": "I run a Family Day called Vivek Family Day."
+    },
+    {
+      "id": 418,
+      "category": "family-day",
+      "kind": "general",
+      "template": "event",
+      "text": "Create a website for my Family Day lah."
+    },
+    {
+      "id": 419,
+      "category": "family-day",
+      "kind": "general",
+      "template": "event",
+      "text": "Can help build Family Day page leh?"
+    },
+    {
+      "id": 420,
+      "category": "family-day",
+      "kind": "general",
+      "template": "event",
+      "text": "I need a Family Day website, name it Vivek Family Day."
+    },
+    {
+      "id": 421,
+      "category": "company-outing",
+      "kind": "general",
+      "template": "event",
+      "text": "Make me a Company Outing page in Singapore."
+    },
+    {
+      "id": 422,
+      "category": "company-outing",
+      "kind": "general",
+      "template": "event",
+      "text": "I run a Company Outing called Vivek Company Outing."
+    },
+    {
+      "id": 423,
+      "category": "company-outing",
+      "kind": "general",
+      "template": "event",
+      "text": "Create a website for my Company Outing lah."
+    },
+    {
+      "id": 424,
+      "category": "company-outing",
+      "kind": "general",
+      "template": "event",
+      "text": "Can help build Company Outing page leh?"
+    },
+    {
+      "id": 425,
+      "category": "company-outing",
+      "kind": "general",
+      "template": "event",
+      "text": "I need a Company Outing website, name it Vivek Company Outing."
+    },
+    {
+      "id": 426,
+      "category": "baby-shower",
+      "kind": "general",
+      "template": "event",
+      "text": "Make me a Baby Shower page in Singapore."
+    },
+    {
+      "id": 427,
+      "category": "baby-shower",
+      "kind": "general",
+      "template": "event",
+      "text": "I run a Baby Shower called Vivek Baby Shower."
+    },
+    {
+      "id": 428,
+      "category": "baby-shower",
+      "kind": "general",
+      "template": "event",
+      "text": "Create a website for my Baby Shower lah."
+    },
+    {
+      "id": 429,
+      "category": "baby-shower",
+      "kind": "general",
+      "template": "event",
+      "text": "Can help build Baby Shower page leh?"
+    },
+    {
+      "id": 430,
+      "category": "baby-shower",
+      "kind": "general",
+      "template": "event",
+      "text": "I need a Baby Shower website, name it Vivek Baby Shower."
+    },
+    {
+      "id": 431,
+      "category": "graduation-party",
+      "kind": "general",
+      "template": "event",
+      "text": "Make me a Graduation Party page in Singapore."
+    },
+    {
+      "id": 432,
+      "category": "graduation-party",
+      "kind": "general",
+      "template": "event",
+      "text": "I run a Graduation Party called Vivek Graduation Party."
+    },
+    {
+      "id": 433,
+      "category": "graduation-party",
+      "kind": "general",
+      "template": "event",
+      "text": "Create a website for my Graduation Party lah."
+    },
+    {
+      "id": 434,
+      "category": "graduation-party",
+      "kind": "general",
+      "template": "event",
+      "text": "Can help build Graduation Party page leh?"
+    },
+    {
+      "id": 435,
+      "category": "graduation-party",
+      "kind": "general",
+      "template": "event",
+      "text": "I need a Graduation Party website, name it Vivek Graduation Party."
+    },
+    {
+      "id": 436,
+      "category": "housewarming",
+      "kind": "general",
+      "template": "event",
+      "text": "Make me a Housewarming page in Singapore."
+    },
+    {
+      "id": 437,
+      "category": "housewarming",
+      "kind": "general",
+      "template": "event",
+      "text": "I run a Housewarming called Vivek Housewarming."
+    },
+    {
+      "id": 438,
+      "category": "housewarming",
+      "kind": "general",
+      "template": "event",
+      "text": "Create a website for my Housewarming lah."
+    },
+    {
+      "id": 439,
+      "category": "housewarming",
+      "kind": "general",
+      "template": "event",
+      "text": "Can help build Housewarming page leh?"
+    },
+    {
+      "id": 440,
+      "category": "housewarming",
+      "kind": "general",
+      "template": "event",
+      "text": "I need a Housewarming website, name it Vivek Housewarming."
+    },
+    {
+      "id": 441,
+      "category": "open-house",
+      "kind": "general",
+      "template": "event",
+      "text": "Make me a Open House page in Singapore."
+    },
+    {
+      "id": 442,
+      "category": "open-house",
+      "kind": "general",
+      "template": "event",
+      "text": "I run a Open House called Vivek Open House."
+    },
+    {
+      "id": 443,
+      "category": "open-house",
+      "kind": "general",
+      "template": "event",
+      "text": "Create a website for my Open House lah."
+    },
+    {
+      "id": 444,
+      "category": "open-house",
+      "kind": "general",
+      "template": "event",
+      "text": "Can help build Open House page leh?"
+    },
+    {
+      "id": 445,
+      "category": "open-house",
+      "kind": "general",
+      "template": "event",
+      "text": "I need a Open House website, name it Vivek Open House."
+    },
+    {
+      "id": 446,
+      "category": "garage-sale",
+      "kind": "general",
+      "template": "event",
+      "text": "Make me a Garage Sale page in Singapore."
+    },
+    {
+      "id": 447,
+      "category": "garage-sale",
+      "kind": "general",
+      "template": "event",
+      "text": "I run a Garage Sale called Vivek Garage Sale."
+    },
+    {
+      "id": 448,
+      "category": "garage-sale",
+      "kind": "general",
+      "template": "event",
+      "text": "Create a website for my Garage Sale lah."
+    },
+    {
+      "id": 449,
+      "category": "garage-sale",
+      "kind": "general",
+      "template": "event",
+      "text": "Can help build Garage Sale page leh?"
+    },
+    {
+      "id": 450,
+      "category": "garage-sale",
+      "kind": "general",
+      "template": "event",
+      "text": "I need a Garage Sale website, name it Vivek Garage Sale."
+    },
+    {
+      "id": 451,
+      "category": "flea-market",
+      "kind": "general",
+      "template": "event",
+      "text": "Make me a Flea Market page in Singapore."
+    },
+    {
+      "id": 452,
+      "category": "flea-market",
+      "kind": "general",
+      "template": "event",
+      "text": "I run a Flea Market called Vivek Flea Market."
+    },
+    {
+      "id": 453,
+      "category": "flea-market",
+      "kind": "general",
+      "template": "event",
+      "text": "Create a website for my Flea Market lah."
+    },
+    {
+      "id": 454,
+      "category": "flea-market",
+      "kind": "general",
+      "template": "event",
+      "text": "Can help build Flea Market page leh?"
+    },
+    {
+      "id": 455,
+      "category": "flea-market",
+      "kind": "general",
+      "template": "event",
+      "text": "I need a Flea Market website, name it Vivek Flea Market."
+    },
+    {
+      "id": 456,
+      "category": "temple-fair",
+      "kind": "general",
+      "template": "event",
+      "text": "Make me a Temple Fair page in Singapore."
+    },
+    {
+      "id": 457,
+      "category": "temple-fair",
+      "kind": "general",
+      "template": "event",
+      "text": "I run a Temple Fair called Vivek Temple Fair."
+    },
+    {
+      "id": 458,
+      "category": "temple-fair",
+      "kind": "general",
+      "template": "event",
+      "text": "Create a website for my Temple Fair lah."
+    },
+    {
+      "id": 459,
+      "category": "temple-fair",
+      "kind": "general",
+      "template": "event",
+      "text": "Can help build Temple Fair page leh?"
+    },
+    {
+      "id": 460,
+      "category": "temple-fair",
+      "kind": "general",
+      "template": "event",
+      "text": "I need a Temple Fair website, name it Vivek Temple Fair."
+    },
+    {
+      "id": 461,
+      "category": "national-day",
+      "kind": "general",
+      "template": "event",
+      "text": "Make me a National Day Celebration page in Singapore."
+    },
+    {
+      "id": 462,
+      "category": "national-day",
+      "kind": "general",
+      "template": "event",
+      "text": "I run a National Day Celebration called Vivek National Day."
+    },
+    {
+      "id": 463,
+      "category": "national-day",
+      "kind": "general",
+      "template": "event",
+      "text": "Create a website for my National Day Celebration lah."
+    },
+    {
+      "id": 464,
+      "category": "national-day",
+      "kind": "general",
+      "template": "event",
+      "text": "Can help build National Day Celebration page leh?"
+    },
+    {
+      "id": 465,
+      "category": "national-day",
+      "kind": "general",
+      "template": "event",
+      "text": "I need a National Day Celebration website, name it Vivek National Day."
+    },
+    {
+      "id": 466,
+      "category": "deepavali",
+      "kind": "general",
+      "template": "event",
+      "text": "Make me a Deepavali Celebration page in Singapore."
+    },
+    {
+      "id": 467,
+      "category": "deepavali",
+      "kind": "general",
+      "template": "event",
+      "text": "I run a Deepavali Celebration called Vivek Deepavali Celebration."
+    },
+    {
+      "id": 468,
+      "category": "deepavali",
+      "kind": "general",
+      "template": "event",
+      "text": "Create a website for my Deepavali Celebration lah."
+    },
+    {
+      "id": 469,
+      "category": "deepavali",
+      "kind": "general",
+      "template": "event",
+      "text": "Can help build Deepavali Celebration page leh?"
+    },
+    {
+      "id": 470,
+      "category": "deepavali",
+      "kind": "general",
+      "template": "event",
+      "text": "I need a Deepavali Celebration website, name it Vivek Deepavali Celebration."
+    },
+    {
+      "id": 471,
+      "category": "hari-raya",
+      "kind": "general",
+      "template": "event",
+      "text": "Make me a Hari Raya Celebration page in Singapore."
+    },
+    {
+      "id": 472,
+      "category": "hari-raya",
+      "kind": "general",
+      "template": "event",
+      "text": "I run a Hari Raya Celebration called Vivek Hari Raya."
+    },
+    {
+      "id": 473,
+      "category": "hari-raya",
+      "kind": "general",
+      "template": "event",
+      "text": "Create a website for my Hari Raya Celebration lah."
+    },
+    {
+      "id": 474,
+      "category": "hari-raya",
+      "kind": "general",
+      "template": "event",
+      "text": "Can help build Hari Raya Celebration page leh?"
+    },
+    {
+      "id": 475,
+      "category": "hari-raya",
+      "kind": "general",
+      "template": "event",
+      "text": "I need a Hari Raya Celebration website, name it Vivek Hari Raya."
+    },
+    {
+      "id": 476,
+      "category": "cny",
+      "kind": "general",
+      "template": "event",
+      "text": "Make me a Chinese New Year page in Singapore."
+    },
+    {
+      "id": 477,
+      "category": "cny",
+      "kind": "general",
+      "template": "event",
+      "text": "I run a Chinese New Year called Vivek Chinese New."
+    },
+    {
+      "id": 478,
+      "category": "cny",
+      "kind": "general",
+      "template": "event",
+      "text": "Create a website for my Chinese New Year lah."
+    },
+    {
+      "id": 479,
+      "category": "cny",
+      "kind": "general",
+      "template": "event",
+      "text": "Can help build Chinese New Year page leh?"
+    },
+    {
+      "id": 480,
+      "category": "cny",
+      "kind": "general",
+      "template": "event",
+      "text": "I need a Chinese New Year website, name it Vivek Chinese New."
+    },
+    {
+      "id": 481,
+      "category": "food-blog",
+      "kind": "general",
+      "template": "blog",
+      "text": "Make me a Food Blog page in Singapore."
+    },
+    {
+      "id": 482,
+      "category": "food-blog",
+      "kind": "general",
+      "template": "blog",
+      "text": "I run a Food Blog called Vivek Food Blog."
+    },
+    {
+      "id": 483,
+      "category": "food-blog",
+      "kind": "general",
+      "template": "blog",
+      "text": "Create a website for my Food Blog lah."
+    },
+    {
+      "id": 484,
+      "category": "food-blog",
+      "kind": "general",
+      "template": "blog",
+      "text": "Can help build Food Blog page leh?"
+    },
+    {
+      "id": 485,
+      "category": "food-blog",
+      "kind": "general",
+      "template": "blog",
+      "text": "I need a Food Blog website, name it Vivek Food Blog."
+    },
+    {
+      "id": 486,
+      "category": "lifestyle-blog",
+      "kind": "general",
+      "template": "blog",
+      "text": "Make me a Lifestyle Blog page in Singapore."
+    },
+    {
+      "id": 487,
+      "category": "lifestyle-blog",
+      "kind": "general",
+      "template": "blog",
+      "text": "I run a Lifestyle Blog called Vivek Lifestyle Blog."
+    },
+    {
+      "id": 488,
+      "category": "lifestyle-blog",
+      "kind": "general",
+      "template": "blog",
+      "text": "Create a website for my Lifestyle Blog lah."
+    },
+    {
+      "id": 489,
+      "category": "lifestyle-blog",
+      "kind": "general",
+      "template": "blog",
+      "text": "Can help build Lifestyle Blog page leh?"
+    },
+    {
+      "id": 490,
+      "category": "lifestyle-blog",
+      "kind": "general",
+      "template": "blog",
+      "text": "I need a Lifestyle Blog website, name it Vivek Lifestyle Blog."
+    },
+    {
+      "id": 491,
+      "category": "personal-brand",
+      "kind": "general",
+      "template": "personal",
+      "text": "Make me a Personal Brand page in Singapore."
+    },
+    {
+      "id": 492,
+      "category": "personal-brand",
+      "kind": "general",
+      "template": "personal",
+      "text": "I run a Personal Brand called Vivek Personal Brand."
+    },
+    {
+      "id": 493,
+      "category": "personal-brand",
+      "kind": "general",
+      "template": "personal",
+      "text": "Create a website for my Personal Brand lah."
+    },
+    {
+      "id": 494,
+      "category": "personal-brand",
+      "kind": "general",
+      "template": "personal",
+      "text": "Can help build Personal Brand page leh?"
+    },
+    {
+      "id": 495,
+      "category": "personal-brand",
+      "kind": "general",
+      "template": "personal",
+      "text": "I need a Personal Brand website, name it Vivek Personal Brand."
+    },
+    {
+      "id": 496,
+      "category": "influencer",
+      "kind": "general",
+      "template": "personal",
+      "text": "Make me a Influencer Page page in Singapore."
+    },
+    {
+      "id": 497,
+      "category": "influencer",
+      "kind": "general",
+      "template": "personal",
+      "text": "I run a Influencer Page called Vivek Influencer Page."
+    },
+    {
+      "id": 498,
+      "category": "influencer",
+      "kind": "general",
+      "template": "personal",
+      "text": "Create a website for my Influencer Page lah."
+    },
+    {
+      "id": 499,
+      "category": "influencer",
+      "kind": "general",
+      "template": "personal",
+      "text": "Can help build Influencer Page page leh?"
+    },
+    {
+      "id": 500,
+      "category": "influencer",
+      "kind": "general",
+      "template": "personal",
+      "text": "I need a Influencer Page website, name it Vivek Influencer Page."
+    }
+  ]
+}

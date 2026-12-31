@@ -1,0 +1,267 @@
+<!doctype html>
+<!-- ============================================================================
+     BUILD LAH! — kiosk.html
+      The five-screen kiosk shell. Markup only: behaviour lives in app.js /
+      belle.js, page templates in templates.js, styling in kiosk.css. No games.
+
+     SCREEN MAP
+      s1 attract  — tap Belle (or the start button) to enter
+      s2 choose   — catalogue → idea → webpage sections
+      s3 chat     — add a name/detail, AI fills the copy
+      s4 build    — live page assembly (no waiting screen)
+      s5 reveal   — finished page, full-page / QR actions, RESET
+
+     CACHE-BUSTING
+       Bump ?v=N on kiosk.css and every script tag whenever any JS/CSS changes.
+     ============================================================================ -->
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>AH BELLE — BUILD LAH! (Kiosk · working prototype)</title>
+    <link rel="icon" href="data:," />
+    <link rel="stylesheet" href="kiosk.css?v=207" />
+    <!-- Template + palette CSS for the current build is injected here at runtime. -->
+    <style id="tplSkin"></style>
+  </head>
+  <body>
+    <div id="bgFloat"></div>
+<!-- ===================== SCREEN 1 · ATTRACT (shot 1 — tap anywhere) ===================== -->
+    <section class="screen on" id="s1" onclick="startKiosk()">
+      <div class="brandbar">
+        <div class="bells">B E L L S &nbsp;I N S T I T U T E</div>
+        <h1 class="shimmer">BUILD LAH!</h1>
+        <div class="tag">Pick an idea, <b>AI builds</b> — 2 minutes, no complicated English needed.</div>
+      </div>
+      <div
+        class="card"
+        style="display: flex; flex-direction: column; align-items: center; max-width: 520px"
+      >
+        <div class="bubble" style="margin-bottom: 12px">Hello! What are we building today?</div>
+        <div
+          id="belleWave"
+          title="Tap Belle to start"
+          style="cursor: pointer"
+          onclick="event.stopPropagation();belleStart()"
+        ></div>
+        <button
+          class="btn primary"
+          style="margin-top: 14px"
+          onclick="event.stopPropagation();startKiosk()"
+        >
+          TAP TO START
+        </button>
+        <div class="startnote">📚 Pick an idea to start your page.</div>
+        <div id="brainHealth" class="brainhealth" hidden></div>
+      </div>
+      <div class="footpills">
+        <span class="pill">Pick from the catalogue</span>
+        <span class="pill">Template-built layout, AI-filled content</span>
+        <span class="pill">Live 30-day phone link · real QR</span>
+        <span class="pill">One decision at a time · 2m20s cap</span>
+      </div>
+    </section>
+
+    <!-- ===================== SCREEN 2 · CHOOSE (catalogue) ===================== -->
+    <section class="screen" id="s2">
+      <div class="card choosecard">
+        <div class="choosetop">
+          <div class="choosebelle" id="belleChoose"></div>
+          <div class="choosemeta">
+            <div class="choosestep">STEP 1 · HOW WANT TO BUILD?</div>
+            <div class="chooseq" id="chooseQ">Pick an idea, then choose what goes inside.</div>
+            <div class="choosehint">No typing needed. Nothing is recorded or stored.</div>
+            <div class="choosebar"><b id="chooseMeter"></b></div>
+            <div class="choosepower" id="choosePower">⚡ 0 BUILD POWER</div>
+          </div>
+        </div>
+
+
+        <div class="choosegrid" id="chooseGrid">
+          <button class="choosebig" onclick="openCatalog()">
+            <span class="cbigico">📚</span><b>CATALOGUE</b>
+            <small>All ideas in one place — pick one, then what goes in it</small>
+          </button>
+        </div>
+        <div class="catalogpanel" id="catalogPanel" hidden>
+          <div class="catalogitems" id="catalogItems"></div>
+          <div class="choosefoot">
+            <button class="btn ghost" onclick="renderChoose()">↺ BACK</button>
+            <span class="choosehint">Every idea builds a different kind of page.</span>
+          </div>
+        </div>
+
+        <div class="sectionpanel" id="sectionPanel" hidden>
+          <div class="sectionidea" id="sectionIdea"></div>
+          <div class="chooseq" id="sectionQ">What goes in your page?</div>
+          <div class="sectionopts" id="sectionOpts"></div>
+          <div class="choosefoot">
+            <button class="btn ghost" onclick="backToCatalog()">↺ BACK</button>
+            <button class="btn primary" id="confirmIdea" onclick="confirmIdea()">BUILD THIS PAGE ▶</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== SCREEN 3 · CHAT (shot 3) ===================== -->
+    <section class="screen" id="s3">
+      <div class="chatgrid">
+        <div class="card bellecol" id="bellecol" style="align-items: center">
+          <div class="bubble statusbubble" id="belleStatus" style="position: relative">
+            Tell me about your business in simple English.
+          </div>
+          <div id="belleListen"></div>
+        </div>
+        <div class="chatcol">
+          <div class="log" id="log"></div>
+          <div class="chips" id="chips"></div>
+          <div class="inputrow">
+            <input
+              id="chatInput"
+              placeholder="Add your name, location, anything else — or just BUILD!"
+              autocomplete="off"
+            />
+            <button class="btn coral" onclick="sendChat()">SEND</button>
+          </div>
+          <div id="buildBar">
+            <button
+              class="btn primary"
+              style="font-size: 16px; padding: 13px 38px; animation: none"
+              onclick="startBuild()"
+            >
+              BUILD MY PAGE ▶
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== SCREEN 4 · LIVE BUILD (shot 4) ===================== -->
+    <section class="screen" id="s4">
+      <div class="stage" id="s4stage">
+        <div
+          class="card"
+          style="
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            text-align: center;
+            gap: 10px;
+          "
+        >
+          <div class="bubble statusbubble" id="buildBubble">Steady… packing your page!</div>
+          <div id="belleBuild"></div>
+          <div class="ladder" id="ladder">
+            <div class="lad">
+              <b style="color: #63d67f">✓</b> Understanding your story (SEA-LION API)
+            </div>
+            <div class="lad">
+              <b style="color: #63d67f">✓</b> Planning layout — hero · menu · reviews · CTA
+            </div>
+            <div class="lad"><b style="color: #ffd25e">3</b> Filling content + friendly lines</div>
+            <div class="lad"><b style="color: #7d97b6">4</b> Safety check + polish</div>
+          </div>
+          <div class="pbar"><b id="pfill"></b></div>
+          <div class="pc" id="pct">0% · BUILDING</div>
+        </div>
+        <div class="card" style="display: flex; flex-direction: column">
+          <div class="buildhead">
+            <div class="title" id="buildTitle">📺 LIVE: YOUR PAGE, BUILDING</div>
+            <div class="chip" id="buildChip">AI working · just now</div>
+          </div>
+          <div class="browser" style="flex: 1">
+            <div class="chromebar">
+              <span class="dot r"></span><span class="dot y"></span><span class="dot g"></span>
+              <span class="url" id="burl">belle.page/building…</span>
+            </div>
+            <div class="page" id="buildPage" style="min-height: 440px"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== SCREEN 5 · REVEAL (shot 5) ===================== -->
+    <section class="screen" id="s5">
+      <div class="livebanner" id="liveBanner">🎉 YOUR PAGE IS LIVE, LAH!</div>
+      <div class="stage">
+        <div
+          class="card"
+          style="
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            text-align: center;
+            gap: 12px;
+          "
+        >
+          <div class="bubble" style="position: relative" id="revealBubble">
+            YOUR PAGE IS LIVE — scan and take it with you!
+          </div>
+          <div id="belleCheer"></div>
+          <div class="resetrow">
+            <button class="btn coral" onclick="openFullPage()">OPEN FULL PAGE ↗</button>
+            <button class="btn coral" id="publishBtn" onclick="publishPage()" hidden>📱 GET PHONE LINK</button>
+            <button class="btn ghost" onclick="resetAll()">↺ RESET</button>
+          </div>
+          <div class="qrreal" id="liveQR"></div>
+          <div class="publishstatus" id="publishStatus"></div>
+          <a class="livelink" id="liveLink" target="_blank" rel="noopener" hidden></a>
+          <div class="revealextras">
+            <button class="btn ghost" onclick="showBadge()">🎓 MY BUILDER BADGE</button>
+            <button class="btn ghost" onclick="showSeeHow()">🎬 SEE HOW ITS BUILT</button>
+          </div>
+          <div class="count" id="count">back to start in 25s</div>
+
+          <!-- Badge: an offline souvenir carrying the official BELLS logo. -->
+          <div class="infopanel" id="badgePanel" hidden>
+            <div class="infotop">
+              <b>🎓 YOUR BUILDER BADGE</b>
+              <button class="btn ghost" onclick="closeBadge()">✕ CLOSE</button>
+            </div>
+            <div class="badgestyles" id="badgeStyles">
+              <button class="bstyle on" data-style="crest" onclick="setBadgeStyle('crest')">CREST</button>
+              <button class="bstyle" data-style="ribbon" onclick="setBadgeStyle('ribbon')">RIBBON</button>
+              <button class="bstyle" data-style="modern" onclick="setBadgeStyle('modern')">MODERN</button>
+              <button class="bstyle" data-style="seal" onclick="setBadgeStyle('seal')">SEAL</button>
+              <button class="bstyle" data-style="shield" onclick="setBadgeStyle('shield')">SHIELD</button>
+            </div>
+            <div class="badsuggest" id="badgeTip">💡 SUGGESTION: SEAL is the most balanced souvenir — round, centred, logo first.</div>
+            <div class="badgeart style-crest" id="badgeArt">
+              <img src="bells-logo.png" class="badge-logo" alt="BELLS logo" />
+              <div class="badgekicker">BELLS · BUILD LAH!</div>
+              <div class="badgetitle">WEBPAGE BUILDER</div>
+              <div class="badgename" id="badgeName">Your Business</div>
+              <div class="badgefoot">COMPLETION BADGE · AI-GENERATED · NOTHING STORED</div>
+            </div>
+            <div class="inforow">
+              <button class="btn coral" onclick="downloadBadge()">SAVE BADGE ⬇</button>
+              <span class="note">Made on this kiosk — no data leaves the machine.</span>
+            </div>
+          </div>
+        </div>
+        <div class="card" style="display: flex; flex-direction: column">
+          <div class="buildhead">
+            <div class="title" id="pvTitle">📱 YOUR GENERATED PAGE (PREVIEW)</div>
+            <div class="chip" id="pvChip">built live · 30-day phone link</div>
+          </div>
+          <div class="browser">
+            <div class="chromebar">
+              <span class="dot r"></span><span class="dot y"></span><span class="dot g"></span>
+              <span class="url" id="furl">belle.page/…</span>
+            </div>
+            <div class="page" id="pv"></div>
+          </div>
+        </div>
+      </div>
+      <div class="confetti" id="confetti"></div>
+    </section>
+
+    <!-- Load order matters: character -> templates -> journey.
+     Each script expects the previous globals. -->
+    <!-- Local vendored QR encoder (MIT, Kazuhiko Arase) — no CDN, no network. -->
+    <script src="qr.js?v=207"></script>
+    <script src="belle.js?v=207"></script>
+    <script src="templates.js?v=207"></script>
+    <script src="app.js?v=207"></script>
+  </body>
+</html>
